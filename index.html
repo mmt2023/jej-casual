@@ -1,0 +1,4115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JJ-E Tienda Online</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- VARIABLES Y BASE ---------- */
+    :root {
+        --color-dark: #1f1f1f;
+        --color-light-beige: #e9e5d4;
+        --color-header-bg: #f5f4ed;
+        --color-banner-bg: #404060;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Arial', sans-serif; }
+    body { background-color: var(--color-light-beige); color: var(--color-dark); line-height: 1.5;zoom: 90%; transition: background-color 0.3s ease; }
+    .hide { display: none !important; }
+    
+    #texto-cambiante {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #5b7a3a;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeInDown 0.8s ease-out;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* CABECERA */
+    .header-content { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      padding: 20px 5%; 
+      background: linear-gradient(90deg, var(--color-header-bg) 0%, #ffffff 50%, var(--color-header-bg) 100%);
+      background-size: 200% 100%;
+      border-bottom: 3px solid var(--color-dark);
+      position: sticky; 
+      top: 0; 
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      animation: slideDown 0.6s ease-out, gradientShift 6s ease-in-out infinite;
+      overflow: hidden;
+    }
+    
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+    }
+    
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+    
+    .header-content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #5b7a3a, #ccd5ae, #5b7a3a);
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    
+    .header-content::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #5b7a3a, transparent);
+      animation: shimmerBottom 3s ease-in-out infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -100% 0; }
+      100% { background-position: 100% 0; }
+    }
+    
+    @keyframes shimmerBottom {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    .logo-box h1 { 
+      font-size: 36px; 
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      letter-spacing: 4px;
+      margin: 0;
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      color: white;
+      background: linear-gradient(135deg, #5b7a3a 0%, #7a9a52 100%);
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(91, 122, 58, 0.3);
+      animation: logoPulse 3s ease-in-out infinite;
+    }
+    
+    @keyframes logoPulse {
+      0%, 100% {
+        box-shadow: 0 4px 15px rgba(91, 122, 58, 0.3);
+      }
+      50% {
+        box-shadow: 0 8px 25px rgba(91, 122, 58, 0.5);
+      }
+    }
+    
+    .logo-box h1:hover {
+      transform: scale(1.08) translateY(-2px);
+      box-shadow: 0 12px 35px rgba(91, 122, 58, 0.6);
+      background: linear-gradient(135deg, #6a8f48 0%, #8ab360 100%);
+    }
+    .nav-menu a { 
+      margin: 0 18px; 
+      font-weight: bold; 
+      font-size: 13px; 
+      text-transform: uppercase; 
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      letter-spacing: 0.5px;
+      padding: 8px 0;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    
+    .nav-menu a::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #5b7a3a, #ccd5ae);
+      transition: width 0.4s ease;
+    }
+    
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #5b7a3a);
+      transition: width 0.4s ease;
+      transition-delay: 0.1s;
+    }
+    
+    .nav-menu a:hover {
+      color: #5b7a3a;
+      background: rgba(91, 122, 58, 0.1);
+      padding: 8px 12px;
+      transform: translateY(-2px);
+    }
+    
+    .nav-menu a:hover::before {
+      width: 100%;
+    }
+    
+    .nav-menu a:hover::after {
+      width: 100%;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 10px;
+      flex-wrap: wrap;
+    }
+
+    .select-control,
+    .mode-btn {
+      border: 2px solid var(--color-dark);
+      border-radius: 30px;
+      padding: 8px 12px;
+      background: white;
+      color: var(--color-dark);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .select-control:hover,
+    .mode-btn:hover {
+      transform: translateY(-2px);
+      border-color: #5b7a3a;
+      color: #5b7a3a;
+      box-shadow: 0 8px 18px rgba(91, 122, 58, 0.12);
+    }
+
+
+    .theme-label,
+    .currency-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      color: #5b7a3a;
+      text-transform: uppercase;
+    }
+
+    .mode-btn {
+      min-width: 110px;
+    }
+
+    .select-control {
+      min-width: 95px;
+    }
+
+    .mode-btn:focus,
+    .select-control:focus {
+      outline: 2px solid rgba(91, 122, 58, 0.35);
+    }
+
+    .search-profile { display: flex; align-items: center; gap: 20px; }
+    .carrito-btn { 
+      position: relative; 
+      cursor: pointer; 
+      font-size: 1.8rem; 
+      color: var(--color-dark); 
+      transition: all 0.3s ease;
+      animation: cartFloat 2s ease-in-out infinite;
+    }
+    
+    @keyframes cartFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    
+    .carrito-btn:hover { 
+      transform: scale(1.2) rotate(-15deg) translateY(-5px);
+      filter: drop-shadow(0 8px 15px rgba(91, 122, 58, 0.4));
+    }
+    
+    .carrito-badge { 
+      position: absolute; 
+      top: -8px; 
+      right: -10px; 
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+      color: white; 
+      border-radius: 50%; 
+      width: 28px; 
+      height: 28px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-weight: 900; 
+      font-size: 0.75rem; 
+      box-shadow: 0 3px 10px rgba(255, 107, 107, 0.3);
+      animation: pulseBadge 1.2s ease-in-out infinite;
+      border: 2px solid white;
+    }
+    
+    @keyframes pulseBadge {
+      0%, 100% { 
+        transform: scale(1); 
+        box-shadow: 0 3px 10px rgba(255, 107, 107, 0.3), 0 0 0 0 rgba(255, 107, 107, 0.4);
+      }
+      50% { 
+        transform: scale(1.1); 
+        box-shadow: 0 5px 15px rgba(255, 107, 107, 0.5), 0 0 0 8px rgba(255, 107, 107, 0);
+      }
+    }
+    .search-bar { 
+      display: flex; 
+      align-items: center; 
+      background: white; 
+      border: 2px solid var(--color-dark); 
+      border-radius: 25px; 
+      padding: 8px 15px; 
+      position: relative;
+      transition: all 0.4s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .search-bar:focus-within {
+      box-shadow: 0 12px 25px rgba(91, 122, 58, 0.2);
+      border-color: #5b7a3a;
+      transform: translateY(-4px);
+      background: linear-gradient(135deg, #ffffff 0%, #f9f8f3 100%);
+    }
+    
+    .search-bar input { 
+      border: none; 
+      outline: none; 
+      width: 80px;
+      background: transparent;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .search-bar input:focus {
+      width: 150px;
+    }
+    
+    .search-bar input::placeholder {
+      color: #999;
+    }
+
+    /* Lista de resultados en vivo bajo el buscador */
+    .search-list {
+      position: fixed;
+      top: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 800px;
+      max-height: 70vh;
+      overflow-y: auto;
+      background: white;
+      border: 3px solid var(--color-dark);
+      border-radius: 15px;
+      padding: 20px;
+      z-index: 500;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      top: 120px;
+    }
+    
+    .search-list .prod { 
+      padding: 15px; 
+      border-bottom: 2px solid #f0f0f0;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f9f8f3 0%, #ffffff 100%);
+    }
+    
+    .search-list .prod:hover {
+      background: linear-gradient(135deg, #f0f5e9 0%, #f9f8f3 100%);
+      box-shadow: 0 5px 15px rgba(91, 122, 58, 0.15);
+      transform: translateX(5px);
+      transition: all 0.2s ease;
+    }
+    
+    .search-list .prod .title { 
+      font-weight: 900; 
+      font-size: 1.05rem; 
+      margin-bottom: 12px;
+      color: var(--color-dark);
+      letter-spacing: 0.5px;
+    }
+    
+    .search-list .subs { 
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+    }
+    
+    .search-list .sub { 
+      display: flex; 
+      flex-direction: column;
+      gap: 8px; 
+      align-items: center; 
+      cursor: pointer; 
+      padding: 12px; 
+      border-radius: 10px;
+      background: white;
+      border: 2px solid #ddd;
+      transition: all 0.3s ease;
+    }
+    
+    .search-list .sub:hover { 
+      background: #f0f5e9;
+      border-color: #5b7a3a;
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(91, 122, 58, 0.2);
+    }
+    
+    .search-list .sub img { 
+      width: 80px; 
+      height: 80px; 
+      object-fit: cover; 
+      border-radius: 8px; 
+      border: 2px solid #ddd;
+    }
+    
+    .search-list .sub .num { 
+      font-weight: 700; 
+      font-size: 0.9rem;
+      color: #5b7a3a;
+      text-align: center;
+    }
+
+    /* Header del buscador */
+    .search-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .search-results-count {
+      font-weight: 600;
+      color: #5b7a3a;
+      font-size: 0.95rem;
+    }
+
+    .search-close-btn {
+      background: #f44336;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .search-close-btn:hover {
+      background: #d32f2f;
+      transform: scale(1.1);
+    }
+
+    /* Indicador de carga */
+    .search-loading {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+      font-style: italic;
+      font-size: 1rem;
+    }
+
+    .search-loading::after {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #5b7a3a;
+      border-radius: 50%;
+      border-top-color: transparent;
+      animation: spin 1s ease-in-out infinite;
+      margin-left: 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* BANNER */
+    .nombre-imagen {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      text-align: left;
+    }
+
+    /* SECCIÓN PRINCIPAL */
+    .welcome-section { 
+      padding: 60px 5%; 
+      text-align: center; 
+      position: relative; 
+      overflow: hidden; 
+      min-height: 700px;
+      background: linear-gradient(135deg, #f5f4ed 0%, #f9f8f3 50%, #f5f4ed 100%);
+    }
+
+    .star-background { 
+      position: absolute; 
+      top: 50%; 
+      left: 50%; 
+      transform: translate(-50%, -50%); 
+      width: 900px; 
+      height: 900px; 
+      background-color: rgba(92, 122, 58, 0.08); 
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); 
+      z-index: 0;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+      50% { transform: translate(-50%, -50%) translateY(-20px); }
+    }
+
+    .content-wrapper { 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      gap: 50px; 
+      max-width: 1400px; 
+      margin: 0 auto; 
+      position: relative;  
+      z-index: 1;
+      flex-wrap: wrap;
+    }
+
+    .image-box { 
+      border: 4px solid var(--color-dark); 
+      background: white;  
+      border-radius: 30px;  
+      width: 360px;  
+      height: 450px;
+      overflow: hidden; 
+      flex-shrink: 0; 
+      display: flex; 
+      align-items: center;  
+      justify-content: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .image-box:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .image-box img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: contain;
+      border-radius: 26px;
+      padding: 10px;
+    }
+
+    .image-box:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .image-box img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: contain;
+      border-radius: 26px;
+      padding: 10px;
+    }
+
+    .text-center-box { 
+      max-width: 500px;
+      font-size: 1rem;
+      gap: 15px; 
+      animation: slideIn 0.8s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .welcome-title { 
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--color-dark);
+      margin-bottom: 20px;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+
+    .text-center-box p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #555;
+      margin-bottom: 15px;
+      font-weight: 500;
+    }
+
+    /* GALERÍA Y DETALLE */
+    .galeria { 
+      display: flex; 
+      gap: 2rem; 
+      justify-content: center; 
+      flex-wrap: wrap; 
+      margin-bottom: 2rem; 
+      position: relative; 
+      z-index: 2; 
+      background: linear-gradient(135deg, #ffffff 0%, #f9f8f3 100%);
+      border: 2px solid var(--color-dark); 
+      border-radius: 20px; 
+      padding: 40px; 
+      max-width: 1350px; 
+      margin-left: auto; 
+      margin-right: auto;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    .galeria .item { 
+      width: 250px; 
+      background: #fff; 
+      border: 3px solid var(--color-dark); 
+      border-radius: 16px; 
+      overflow: hidden; 
+      cursor: pointer; 
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    
+    .galeria .item:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      border-color: #5b7a3a;
+    }
+    
+    .galeria img { 
+      width: 100%; 
+      height: 280px; 
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    
+    .galeria .item:hover img {
+      transform: scale(1.08);
+    }
+    
+    .galeria .titulo { 
+      padding: 18px; 
+      font-weight: 900; 
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: var(--color-dark);
+      letter-spacing: 0.8px;
+    }
+
+    .detalle-container { 
+      display: grid; 
+      grid-template-columns: 100px 1fr 420px; 
+      gap: 40px; 
+      background: linear-gradient(135deg, #ffffff 0%, #f9f8f3 100%);
+      padding: 40px; 
+      border: 2px solid var(--color-dark); 
+      border-radius: 20px; 
+      text-align: left; 
+      max-width: 1350px; 
+      margin: 0 auto; 
+      position: relative; 
+      z-index: 2;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+    .thumbnails { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 12px; 
+    }
+    
+    .thumb-wrapper { 
+      width: 95px; 
+      height: 95px; 
+      border: 3px solid var(--color-dark); 
+      border-radius: 12px; 
+      overflow: hidden; 
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    }
+    
+    .thumb-wrapper:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+      border-color: #5b7a3a;
+    }
+    
+    .thumbnails img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      transition: 0.3s;
+    }
+    .thumb-wrapper:hover img { 
+      transform: scale(1.15); 
+    }
+
+    .info-producto h2 { 
+      font-size: 1.5rem; 
+      border-bottom: 3px solid var(--color-dark); 
+      margin-bottom: 18px; 
+      padding-bottom: 12px; 
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 900;
+    }
+    
+    .info-producto h3 { 
+      font-size: 0.95rem; 
+      margin-top: 22px; 
+      margin-bottom: 12px; 
+      font-weight: 900; 
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #5b7a3a;
+    }
+    
+    .info-producto p, .info-producto li { 
+      font-size: 0.9rem; 
+      font-weight: 600; 
+      margin-bottom: 6px; 
+      list-style: none;
+      line-height: 1.6;
+    }
+    
+    .info-producto li::before { 
+      content: "▪ "; 
+      color: #5b7a3a; 
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .precio-box { 
+      margin-top: 18px; 
+      padding-top: 15px; 
+      border-top: 2px dashed #ccc; 
+      font-weight: 900; 
+      font-size: 1.1rem;
+      color: #5b7a3a;
+      letter-spacing: 0.5px;
+    }
+    .btn-comprar {
+        display: block; 
+        width: 100%; 
+        padding: 16px; 
+        background: linear-gradient(135deg, #ccd5ae 0%, #b8c699 100%);
+        border: 2px solid var(--color-dark); 
+        border-radius: 14px; 
+        text-align: center; 
+        font-weight: 900; 
+        margin-top: 24px; 
+        cursor: pointer;
+        text-transform: uppercase;
+        font-size: 0.95rem;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    
+    .btn-comprar:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+        background: linear-gradient(135deg, #b8c699 0%, #a5b588 100%);
+    }
+    
+    .btn-comprar:active {
+        transform: translateY(0);
+    }
+    
+    .detalle-img-principal img { 
+      width: 100%; 
+      border-radius: 15px; 
+      border: 2px solid var(--color-dark);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .precio-detalle { 
+      margin-top: 15px; 
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: #5b7a3a;
+    }
+    
+    .tallas-selector {
+      margin-top: 20px;
+      margin-bottom: 15px;
+    }
+    
+    .tallas-selector h3 {
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+      color: var(--color-dark);
+    }
+    
+    .tallas-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .talla-btn {
+      padding: 10px 16px;
+      border: 2px solid #999;
+      border-radius: 8px;
+      background-color: #ffffff;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      min-width: 50px;
+      text-align: center;
+    }
+    
+    .talla-btn:hover {
+      background-color: #e9e5d4;
+      border-color: #5b7a3a;
+    }
+    
+    .talla-btn.selected {
+      background-color: #5b7a3a;
+      color: #ffffff;
+      border-color: #5b7a3a;
+      font-weight: 900;
+    }
+
+    .precio-info { 
+      font-weight: 700; 
+      font-size: 1rem; 
+      margin-top: 8px;
+      color: #666;
+    }
+
+    /* SECCIÓN REDES */
+    .redes-container { 
+      background: linear-gradient(135deg, #ffffff 0%, #f9f8f3 100%);
+      padding: 50px; 
+      border: 2px solid var(--color-dark); 
+      border-radius: 20px; 
+      max-width: 1350px; 
+      margin: 0 auto; 
+      position: relative; 
+      z-index: 2;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    .redes-container h2 {
+      color: var(--color-dark);
+      font-size: 2rem;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+      font-weight: 900;
+    }
+    
+    .redes-iconos { 
+      display: flex; 
+      justify-content: center; 
+      gap: 50px; 
+      font-size: 4rem; 
+      margin-top: 20px; 
+    }
+    
+    .redes-iconos a {
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #f0f0f0;
+      text-decoration: none;
+      border: none;
+    }
+    
+    .redes-iconos a:hover {
+      transform: scale(1.15) rotateY(360deg);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    footer { 
+      display: flex; 
+      justify-content: space-between; 
+      padding: 30px 5%; 
+      border-top: 2px solid var(--color-dark); 
+      margin-top: 50px;
+      background: linear-gradient(to right, var(--color-header-bg), #ffffff);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* SECCIÓN CARRITO */
+    .carrito-section { 
+      padding: 50px 5%; 
+      position: relative; 
+      z-index: 2; 
+      background: linear-gradient(135deg, #f5f4ed 0%, #f9f8f3 100%);
+    }
+    
+    .carrito-section h2 { 
+      font-size: 2.2rem; 
+      font-weight: 900; 
+      margin-bottom: 40px; 
+      border-bottom: 4px solid var(--color-dark); 
+      padding-bottom: 20px;
+      letter-spacing: 0.8px;
+    }
+    
+    .carrito-tabla { 
+      background: linear-gradient(135deg, #ffffff 0%, #f9f8f3 100%);
+      border: 2px solid var(--color-dark); 
+      border-radius: 20px; 
+      padding: 30px; 
+      margin-bottom: 40px; 
+      overflow-x: auto;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+    }
+    
+    table th { 
+      text-align: left; 
+      border-bottom: 3px solid var(--color-dark); 
+      padding: 18px; 
+      font-weight: 900; 
+      text-transform: uppercase; 
+      font-size: 0.88rem;
+      background: rgba(91, 122, 58, 0.06);
+      letter-spacing: 0.8px;
+    }
+    
+    table td { 
+      padding: 20px 18px; 
+      border-bottom: 1px solid #e0e0e0; 
+      font-size: 0.95rem;
+    }
+    
+    table tbody tr:hover {
+      background: rgba(91, 122, 58, 0.03);
+    }
+    
+    .carrito-resumen { 
+      background: linear-gradient(135deg, #ffffff 0%, #f9f8f3 100%);
+      border: 2px solid var(--color-dark); 
+      border-radius: 20px; 
+      padding: 40px; 
+      max-width: 600px; 
+      margin-left: auto;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    .carrito-resumen h3 { 
+      font-weight: 900; 
+      margin-bottom: 25px;
+      font-size: 1.3rem;
+      letter-spacing: 0.5px;
+    }
+    
+    .resumen-fila { 
+      display: flex; 
+      justify-content: space-between; 
+      margin-bottom: 15px; 
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    
+    .resumen-total { 
+      font-size: 1.4rem; 
+      font-weight: 900; 
+      border-top: 2px solid var(--color-dark); 
+      padding-top: 18px; 
+      margin-top: 18px; 
+      margin-bottom: 25px;
+      letter-spacing: 0.5px;
+    }
+    
+    .producto-info { 
+      display: flex; 
+      align-items: center; 
+      gap: 15px; 
+    }
+    
+    .producto-img { 
+      width: 70px; 
+      height: 70px; 
+      border-radius: 8px; 
+      object-fit: cover; 
+      border: 2px solid #ddd;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .producto-nombre {
+      font-weight: 900;
+      color: var(--color-dark);
+    }
+    
+    .cant-control { 
+      display: flex; 
+      align-items: center; 
+      gap: 8px; 
+    }
+    
+    .cant-control button { 
+      padding: 6px 10px; 
+      border: 2px solid var(--color-dark); 
+      background: #f0f0f0; 
+      cursor: pointer; 
+      border-radius: 6px; 
+      font-weight: 800;
+      transition: all 0.2s ease;
+    }
+    
+    .cant-control button:hover {
+      background: #5b7a3a;
+      color: white;
+    }
+    
+    .cant-control input { 
+      width: 50px; 
+      text-align: center; 
+      border: 2px solid var(--color-dark); 
+      padding: 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    
+    .btn-eliminar { 
+      background: linear-gradient(135deg, #ffcccc 0%, #ff9999 100%);
+      color: #cc0000; 
+      padding: 10px 14px; 
+      border: 2px solid #cc0000;
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-weight: 900; 
+      font-size: 0.8rem;
+      transition: all 0.2s ease;
+    }
+    
+    .btn-eliminar:hover { 
+      background: linear-gradient(135deg, #ff9999 0%, #ff6666 100%);
+      transform: scale(1.05);
+    }
+    
+    .carrito-vacio {
+        text-align: center;
+        padding: 60px 40px;
+        font-size: 1.2rem;
+        color: #999;
+        background: linear-gradient(135deg, #ffffff 0%, #f9f8f3 100%);
+        border: 2px dashed var(--color-dark);
+        border-radius: 15px;
+        margin: 20px auto;
+        max-width: 500px;
+    }
+
+    footer { 
+      display: flex; 
+      justify-content: space-between; 
+      padding: 20px 5%; 
+      border-top: 2px solid var(--color-dark); 
+      margin-top: 40px;
+      background: linear-gradient(to right, var(--color-header-bg), #ffffff);
+      font-weight: 600;
+    }
+
+    /* Estilos para el juego de parejas */
+    .memory-controls { 
+      display: flex; 
+      gap: 15px; 
+      align-items: center; 
+      margin-top: 15px;
+      padding: 15px;
+      background: linear-gradient(135deg, #ffffff 0%, #f9f8f3 100%);
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+    
+    .memory-controls button {
+      padding: 10px 18px;
+      font-weight: 900;
+      border: 2px solid var(--color-dark);
+      border-radius: 8px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+    
+    #mem-start {
+      background: linear-gradient(135deg, #404060 0%, #2a3045 100%);
+      color: white;
+    }
+    
+    #mem-start:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(64, 64, 96, 0.3);
+    }
+    
+    #mem-restart {
+      background: linear-gradient(135deg, #5b7a3a 0%, #4a6030 100%);
+      color: white;
+    }
+    
+    #mem-restart:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(91, 122, 58, 0.3);
+    }
+    
+    .memory-board { 
+      display: grid; 
+      grid-template-columns: repeat(4, 120px); 
+      gap: 15px; 
+      margin: 20px auto 0 auto;
+      padding: 20px;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffffff 0%, #f9f8f3 100%);
+      border-radius: 15px;
+      transition: all 0.3s ease;
+      perspective: 1000px;
+      max-width: fit-content;
+    }
+    
+    .memory-board.easy { 
+      grid-template-columns: repeat(4, 1fr); 
+      background: linear-gradient(135deg, #e8f5e8 0%, #f1f8e9 100%); /* Verde claro */
+    }
+    .memory-board.medium { 
+      grid-template-columns: repeat(4, 1fr); 
+      background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); /* Naranja claro */
+    }
+    .memory-board.hard { 
+      grid-template-columns: repeat(4, 1fr); 
+      background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); /* Rojo claro */
+    }
+    
+    .memory-card { 
+      background: #ccd5ae; 
+      border: 3px solid var(--color-dark); 
+      border-radius: 10px; 
+      padding: 8px; 
+      text-align: center; 
+      font-size: 2rem; 
+      cursor: pointer; 
+      user-select: none; 
+      width: 120px;
+      height: 120px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+    
+    .card-front {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 3rem;
+      color: var(--color-dark);
+      transition: opacity 0.3s ease;
+    }
+    
+    .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: white;
+      border-radius: 8px;
+    }
+    
+    .card-back img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    
+    .memory-card.flipped .card-front {
+      opacity: 0;
+    }
+    
+    .memory-card.flipped .card-back {
+      opacity: 1;
+    }
+    
+    .memory-card:hover:not(.matched) {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .memory-card.matched {
+      background: #e9e5d4; 
+      opacity: 0.6; 
+      cursor: default;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      animation: matchPulse 0.5s ease-in-out;
+    }
+    
+    @keyframes matchPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    @keyframes celebrate {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.05) rotate(1deg); }
+      50% { transform: scale(1.1) rotate(-1deg); }
+      75% { transform: scale(1.05) rotate(1deg); }
+    }
+
+    /* FOOTER EFFECTS */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes footerGradientShift {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+
+    @keyframes iconGlow {
+      0%, 100% {
+        text-shadow: 0 0 5px rgba(91, 122, 58, 0.3);
+        transform: scale(1);
+      }
+      50% {
+        text-shadow: 0 0 15px rgba(91, 122, 58, 0.6);
+        transform: scale(1.1);
+      }
+    }
+
+    @keyframes footerShimmerTop {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes linkSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(10px); }
+    }
+
+    footer {
+      position: relative;
+      animation: fadeInUp 0.8s ease-out;
+      background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 50%, #1f1f1f 100%);
+      background-size: 200% 100%;
+      animation: fadeInUp 0.8s ease-out, footerGradientShift 8s ease-in-out infinite;
+      border-top: 3px solid #5b7a3a;
+      box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #5b7a3a, #ccd5ae, #5b7a3a, transparent);
+      background-size: 200% 100%;
+      animation: footerShimmerTop 4s ease-in-out infinite;
+    }
+
+    footer h3 {
+      position: relative;
+      animation: fadeInUp 1s ease-out forwards;
+      opacity: 0;
+    }
+
+    footer h3:nth-of-type(1) { animation-delay: 0.1s; }
+    footer h3:nth-of-type(2) { animation-delay: 0.2s; }
+    footer h3:nth-of-type(3) { animation-delay: 0.3s; }
+    footer h3:nth-of-type(4) { animation-delay: 0.4s; }
+
+    footer h3::before {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #5b7a3a, #ccd5ae);
+      transition: width 0.6s ease;
+    }
+
+    footer h3:hover::before {
+      width: 100%;
+    }
+
+    footer i {
+      animation: iconGlow 2s ease-in-out infinite;
+      transition: all 0.3s ease;
+    }
+
+    footer a {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    footer a:hover {
+      color: #5b7a3a !important;
+      padding-left: 15px !important;
+      text-shadow: 0 0 10px rgba(91, 122, 58, 0.4);
+    }
+
+    footer a::before {
+      content: '→';
+      position: absolute;
+      left: -20px;
+      opacity: 0;
+      transition: all 0.3s ease;
+      color: #5b7a3a;
+    }
+
+    /* REDES SOCIALES MEJORADAS */
+    .social-icons {
+      display: flex;
+      gap: 20px !important;
+      align-items: center;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.4rem !important;
+      transition: all 0.3s ease;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      background: white;
+      border: 2px solid transparent;
+    }
+
+    /* INSTAGRAM */
+    .social-icons a:nth-child(1) {
+      background: linear-gradient(135deg, #E4405F 0%, #F77737 50%, #FEDA75 100%);
+      color: white;
+    }
+
+    .social-icons a:nth-child(1):hover {
+      transform: scale(1.15);
+      box-shadow: 0 8px 20px rgba(228, 64, 95, 0.4), 0 2px 8px rgba(0, 0, 0, 0.15);
+      filter: brightness(1.1) saturate(1.1);
+    }
+
+    /* TIKTOK */
+    .social-icons a:nth-child(2) {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+      color: white;
+    }
+
+    .social-icons a:nth-child(2):hover {
+      transform: scale(1.15);
+      box-shadow: 0 8px 20px rgba(26, 26, 26, 0.5), 0 2px 8px rgba(0, 0, 0, 0.15);
+      filter: brightness(1.15);
+    }
+
+    /* TWITTER/X */
+    .social-icons a:nth-child(3) {
+      background: linear-gradient(135deg, #1D1D1D 0%, #222222 100%);
+      color: white;
+    }
+
+    .social-icons a:nth-child(3):hover {
+      transform: scale(1.15);
+      box-shadow: 0 8px 20px rgba(29, 29, 29, 0.5), 0 2px 8px rgba(0, 0, 0, 0.15);
+      filter: brightness(1.15);
+    }
+
+    /* ANIMACIÓN SUTIL */
+    .social-icons a {
+      animation: socialFloat 4s ease-in-out infinite;
+    }
+
+    .social-icons a:nth-child(1) { animation-delay: 0s; }
+    .social-icons a:nth-child(2) { animation-delay: 0.15s; }
+    .social-icons a:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes socialFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .social-icons a:hover {
+      animation: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .social-icons {
+        gap: 15px !important;
+      }
+
+      .social-icons a {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem !important;
+      }
+    }
+
+    footer a:hover::before {
+      opacity: 1;
+      left: -25px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-block;
+    }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #5b7a3a, #ccd5ae);
+      transition: width 0.4s ease;
+    }
+
+    .nav-link:hover::before {
+      width: 100%;
+    }
+
+    footer p {
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    footer .social-icons {
+      animation: fadeInUp 1.4s ease-out;
+    }
+
+    /* MODO OSCURO */
+    body.dark-mode {
+      background: #1a202c;
+      color: #e2e8f0;
+    }
+
+    body.dark-mode header {
+      background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+      border-bottom: 2px solid #4a5568;
+    }
+
+    body.dark-mode .nav-menu a {
+      color: #e2e8f0;
+    }
+
+    body.dark-mode .nav-menu a:hover {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    body.dark-mode .search-bar {
+      background: #2d3748;
+      border-color: #4a5568;
+      color: #e2e8f0;
+    }
+
+    body.dark-mode .search-bar input {
+      background: #2d3748;
+      color: #e2e8f0;
+      border-color: #4a5568;
+    }
+
+    body.dark-mode .search-bar input::placeholder {
+      color: #a0aec0;
+    }
+
+    body.dark-mode .search-list {
+      background: #2d3748;
+      border-color: #4a5568;
+      color: #e2e8f0;
+    }
+
+    body.dark-mode .search-list .prod {
+      background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+      border-color: #4a5568;
+    }
+
+    body.dark-mode .search-list .prod:hover {
+      background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+    }
+
+    body.dark-mode .search-list .title {
+      color: #e2e8f0;
+    }
+
+    body.dark-mode .hero-banner {
+      background: linear-gradient(135deg, #1a202c 0%, #2d3748 50%, #1a202c 100%);
+    }
+
+    body.dark-mode .welcome-section {
+      background: #1a202c;
+      color: #e2e8f0;
+    }
+
+    body.dark-mode .welcome-section h1 {
+      color: #fbbf24;
+    }
+
+    body.dark-mode .welcome-section p {
+      color: #cbd5e0;
+    }
+
+    body.dark-mode .product-card {
+      background: #2d3748;
+      border-color: #4a5568;
+      color: #e2e8f0;
+    }
+
+    body.dark-mode .product-card:hover {
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    body.dark-mode .product-card h3 {
+      color: #e2e8f0;
+    }
+
+    body.dark-mode .product-card p {
+      color: #cbd5e0;
+    }
+
+    body.dark-mode .product-card .price {
+      color: #fbbf24;
+    }
+
+    body.dark-mode .btn-primary {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #1a202c;
+    }
+
+    body.dark-mode .btn-primary:hover {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+
+    body.dark-mode footer {
+      background: linear-gradient(to right, #2d3748, #1a202c);
+      border-top-color: #4a5568;
+      color: #e2e8f0;
+    }
+
+    body.dark-mode .modal-content {
+      background: #2d3748;
+      color: #e2e8f0;
+      border-color: #4a5568;
+    }
+
+    body.dark-mode .modal-overlay {
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    body.dark-mode .carrito-item {
+      background: #374151;
+      border-color: #4b5563;
+    }
+
+    body.dark-mode .carrito-item h4 {
+      color: #e2e8f0;
+    }
+
+    body.dark-mode .carrito-item p {
+      color: #cbd5e0;
+    }
+
+    /* Botón del modo oscuro */
+    .theme-toggle {
+      background: var(--color-dark);
+      color: white;
+      border: 2px solid var(--color-dark);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(91, 122, 58, 0.3);
+    }
+
+    .theme-toggle.dark-mode {
+      background: #2d3748;
+      border-color: #2d3748;
+      color: #fbbf24;
+    }
+
+    .theme-toggle.dark-mode:hover {
+      box-shadow: 0 4px 12px rgba(45, 55, 72, 0.5);
+    }
+
+  </style>
+
+
+</head>
+
+<body>
+  <header class="header-content">
+    <div class="logo-box" id="logo"><h1>JJ-E</h1></div>
+    <nav class="nav-menu">
+      <a id="btn-hombre">HOMBRE</a>
+      <a id="btn-mujer">MUJER</a>
+      <a id="btn-ninos">NIÑOS</a>
+      <a id="btn-ninas">NIÑAS</a>
+      <a id="btn-nosotros" style="color: #5b7a3a;"><i class="fas fa-info-circle"></i> SOBRE NOSOTROS</a>
+      <a id="btn-sostenibilidad" style="color: #5b7a3a;"><i class="fas fa-leaf"></i> SOSTENIBILIDAD</a>
+      <a id="btn-redes">REDES</a>
+      <a id="btn-juego" style="font-weight:900; cursor:pointer;">JUEGO</a>
+    </nav>
+    <div class="search-profile">
+      <div class="header-controls">
+        <select id="language-select" class="select-control" aria-label="Seleccionar idioma">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+        </select>
+        <select id="currency-select" class="select-control" aria-label="Seleccionar moneda">
+          <option value="EUR">EUR (€)</option>
+          <option value="USD">USD ($)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="MXN">MXN</option>
+        </select>
+      </div>
+      <div class="carrito-btn" id="carrito-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="carrito-badge" id="carrito-badge" style="display: none;">0</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" title="Cambiar a modo oscuro">
+        <i class="fas fa-moon"></i>
+      </button>
+      <div class="search-bar">
+        <input type="search" placeholder="Buscar">
+        <i class="fas fa-search"></i>
+        <div id="search-list" class="search-list hide"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-banner"></div>
+
+    <section class="welcome-section" id="welcome-section">
+      <div id="star-bg" class="star-background"></div>
+      <div id="texto-cambiante" class="texto-cambiante" style="font-weight: bold; font-size: 1.5rem; margin-bottom: 20px;"></div>
+      
+      <div class="content-wrapper" id="content-original">
+        <div class="image-box"><img id="img-hombre" src="img/descarga.jpg" alt="Hombre"></div>
+        <div class="text-center-box">
+          <h2 id="welcome-title" class="welcome-title">BIENVENIDO A  JJ-E</h2>
+          <p id="welcome-desc-1">UN ESPACIO DONDE ESTILO, COMODIDAD Y CALIDAD SE UNEN. DESCUBRE UNA AMPLIA SELECCIÓN DE PRENDAS PARA TODAS LAS OCASIONES, DESDE LOOKS CASUALES HASTA OUTFITS MÁS ELEGANTES.</p>
+          <p id="welcome-desc-2">TRABAJAMOS CON MATERIALES DE ALTA CALIDAD Y DISEÑOS ACTUALES PARA QUE ENCUENTRES TU ESTILO IDEAL CON FACILIDAD. EXPLORA NUESTRAS COLECCIONES, DISFRUTA DE UNA EXPERIENCIA DE COMPRA RÁPIDA Y SEGURA, Y RENUEVA TU ARMARIO CON LAS ÚLTIMAS TENDENCIAS.</p>
+          <p id="welcome-desc-3" style="margin-top: 20px; font-weight: 600; color: #555;">En JJ-E creemos que la moda es una forma de expresión personal. Cada prenda que ofrecemos cuenta una historia de innovación, calidad y compromiso con el planeta.</p>
+        </div>
+        <div class="image-box"><img id="img-mujer" src="img/mujer.jpg" alt="Mujer"></div>
+      </div>
+
+      <div id="galeria" class="galeria hide">
+        <button onclick="volverAlInicio()" style="position:sticky; top:20px; z-index:100; margin-bottom:20px; padding:12px 20px; background:#5b7a3a; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:700; font-size:0.95rem; transition:all 0.3s ease;" onmouseover="this.style.background='#3d5726'" onmouseout="this.style.background='#5b7a3a'">← VOLVER</button>
+      </div>
+      <div id="detalle" class="hide">
+        <button onclick="volverAlInicio()" style="position:sticky; top:20px; z-index:100; margin-bottom:20px; padding:12px 20px; background:#5b7a3a; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:700; font-size:0.95rem; transition:all 0.3s ease;" onmouseover="this.style.background='#3d5726'" onmouseout="this.style.background='#5b7a3a'">← VOLVER</button>
+      </div>
+
+      <div id="seccion-sostenibilidad" class="redes-container hide">
+        <button onclick="volverAlInicio()" style="margin-bottom:20px; padding:12px 20px; background:#5b7a3a; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:700; font-size:0.95rem; transition:all 0.3s ease;" onmouseover="this.style.background='#3d5726'" onmouseout="this.style.background='#5b7a3a'">← VOLVER</button>
+    <h2 id="sostenibilidad-title" style="margin-bottom: 30px; font-weight: 900; font-size: 1.8rem; letter-spacing: 1px;">COMPROMISO ECO JJ-E</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; text-align: left; padding: 0;">
+        <div style="border: 2px solid #5b7a3a; padding: 25px; border-radius: 12px; background: linear-gradient(135deg, #f9f8f3 0%, #ffffff 100%); box-shadow: 0 5px 15px rgba(91, 122, 58, 0.1); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 15px 30px rgba(91, 122, 58, 0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(91, 122, 58, 0.1)'">
+            <h4 id="sost-card-1-title" style="font-weight: 900; color: #5b7a3a; font-size: 1.1rem; margin-bottom: 12px;">
+                <i class="fas fa-recycle" style="margin-right: 8px;"></i> MATERIALES
+            </h4>
+            <p id="sost-card-1-text" style="font-size: 0.95rem; margin-top: 10px; font-weight: 600; line-height: 1.6; color: #555;">
+                Utilizamos fibras recicladas y algodón 100% orgánico en nuestras colecciones principales para reducir la huella hídrica.
+            </p>
+        </div>
+        
+        <div style="border: 2px solid #5b7a3a; padding: 25px; border-radius: 12px; background: linear-gradient(135deg, #f9f8f3 0%, #ffffff 100%); box-shadow: 0 5px 15px rgba(91, 122, 58, 0.1); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 15px 30px rgba(91, 122, 58, 0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(91, 122, 58, 0.1)'">
+            <h4 id="sost-card-2-title" style="font-weight: 900; color: #5b7a3a; font-size: 1.1rem; margin-bottom: 12px;">
+                <i class="fas fa-hand-holding-heart" style="margin-right: 8px;"></i> ÉTICA
+            </h4>
+            <p id="sost-card-2-text" style="font-size: 0.95rem; margin-top: 10px; font-weight: 600; line-height: 1.6; color: #555;">
+                Garantizamos procesos de fabricación transparentes y condiciones laborales dignas en toda nuestra cadena de suministro.
+            </p>
+        </div>
+        
+        <div style="border: 2px solid #5b7a3a; padding: 25px; border-radius: 12px; background: linear-gradient(135deg, #f9f8f3 0%, #ffffff 100%); box-shadow: 0 5px 15px rgba(91, 122, 58, 0.1); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 15px 30px rgba(91, 122, 58, 0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(91, 122, 58, 0.1)'">
+            <h4 id="sost-card-3-title" style="font-weight: 900; color: #5b7a3a; font-size: 1.1rem; margin-bottom: 12px;">
+                <i class="fas fa-box-open" style="margin-right: 8px;"></i> EMPAQUE
+            </h4>
+            <p id="sost-card-3-text" style="font-size: 0.95rem; margin-top: 10px; font-weight: 600; line-height: 1.6; color: #555;">
+                Empleamos empaques reciclables y biodegradables para minimizar el impacto ambiental en el envío de nuestros productos.
+            </p>
+        </div>
+        
+        <div style="border: 2px solid #5b7a3a; padding: 25px; border-radius: 12px; background: linear-gradient(135deg, #f9f8f3 0%, #ffffff 100%); box-shadow: 0 5px 15px rgba(91, 122, 58, 0.1); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 15px 30px rgba(91, 122, 58, 0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(91, 122, 58, 0.1)'">
+            <h4 id="sost-card-4-title" style="font-weight: 900; color: #5b7a3a; font-size: 1.1rem; margin-bottom: 12px;">
+                <i class="fas fa-truck" style="margin-right: 8px;"></i> TRANSPORTE
+            </h4>
+            <p id="sost-card-4-text" style="font-size: 0.95rem; margin-top: 10px; font-weight: 600; line-height: 1.6; color: #555;">
+                Optimizamos rutas de entrega y utilizamos vehículos de bajo consumo para reducir las emisiones de CO2 en cada envío.
+            </p>
+        </div>
+        
+        <div style="border: 2px solid #5b7a3a; padding: 25px; border-radius: 12px; background: linear-gradient(135deg, #f9f8f3 0%, #ffffff 100%); box-shadow: 0 5px 15px rgba(91, 122, 58, 0.1); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 15px 30px rgba(91, 122, 58, 0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(91, 122, 58, 0.1)'">
+            <h4 id="sost-card-5-title" style="font-weight: 900; color: #5b7a3a; font-size: 1.1rem; margin-bottom: 12px;">
+                <i class="fas fa-solar-panel" style="margin-right: 8px;"></i> ENERGÍA RENOVABLE
+            </h4>
+            <p id="sost-card-5-text" style="font-size: 0.95rem; margin-top: 10px; font-weight: 600; line-height: 1.6; color: #555;">
+                Nuestras instalaciones operan con energía 100% renovable, contribuyendo a un futuro más sostenible y libre de carbono.
+            </p>
+        </div>
+        
+        <div style="border: 2px solid #5b7a3a; padding: 25px; border-radius: 12px; background: linear-gradient(135deg, #f9f8f3 0%, #ffffff 100%); box-shadow: 0 5px 15px rgba(91, 122, 58, 0.1); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 15px 30px rgba(91, 122, 58, 0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(91, 122, 58, 0.1)'">
+            <h4 id="sost-card-6-title" style="font-weight: 900; color: #5b7a3a; font-size: 1.1rem; margin-bottom: 12px;">
+                <i class="fas fa-seedling" style="margin-right: 8px;"></i> COMPROMISO COMUNITARIO
+            </h4>
+            <p id="sost-card-6-text" style="font-size: 0.95rem; margin-top: 10px; font-weight: 600; line-height: 1.6; color: #555;">
+                Apoyamos proyectos locales de reforestación y educación ambiental, fomentando un impacto positivo en nuestras comunidades.
+            </p>
+        </div>
+        
+        <div style="border: 2px solid #5b7a3a; padding: 25px; border-radius: 12px; background: linear-gradient(135deg, #f9f8f3 0%, #ffffff 100%); box-shadow: 0 5px 15px rgba(91, 122, 58, 0.1); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 15px 30px rgba(91, 122, 58, 0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(91, 122, 58, 0.1)'">
+            <h4 id="sost-card-7-title" style="font-weight: 900; color: #5b7a3a; font-size: 1.1rem; margin-bottom: 12px;">
+                <i class="fas fa-water" style="margin-right: 8px;"></i> CONSERVACIÓN DEL AGUA
+            </h4>
+            <p id="sost-card-7-text" style="font-size: 0.95rem; margin-top: 10px; font-weight: 600; line-height: 1.6; color: #555;">
+                Implementamos técnicas de tintura que reducen el consumo de agua en un 80%. Cada prenda se produce con el máximo cuidado ambiental.
+            </p>
+        </div>
+        
+        <div style="border: 2px solid #5b7a3a; padding: 25px; border-radius: 12px; background: linear-gradient(135deg, #f9f8f3 0%, #ffffff 100%); box-shadow: 0 5px 15px rgba(91, 122, 58, 0.1); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 15px 30px rgba(91, 122, 58, 0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(91, 122, 58, 0.1)'">
+            <h4 id="sost-card-8-title" style="font-weight: 900; color: #5b7a3a; font-size: 1.1rem; margin-bottom: 12px;">
+                <i class="fas fa-infinity" style="margin-right: 8px;"></i> ECONOMÍA CIRCULAR
+            </h4>
+            <p id="sost-card-8-text" style="font-size: 0.95rem; margin-top: 10px; font-weight: 600; line-height: 1.6; color: #555;">
+                Promovemos programas de reciclaje de ropa usada y ofrecemos segundas vidas a nuestras prendas a través de iniciativas de reutilización.
+            </p>
+        </div>
+    </div>
+</div>
+
+        <div id="seccion-nosotros" class="redes-container hide">
+            <button onclick="volverAlInicio()" style="margin-bottom:20px; padding:12px 20px; background:#5b7a3a; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:700; font-size:0.95rem; transition:all 0.3s ease;" onmouseover="this.style.background='#3d5726'" onmouseout="this.style.background='#5b7a3a'">← VOLVER</button>
+            <h2 id="nosotros-title" style="font-weight: 900; margin-bottom: 30px; font-size: 1.8rem; letter-spacing: 1px;">SOBRE JJ-E</h2>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; margin-bottom: 40px;">
+                <div>
+                    <h3 id="about-title-1" style="font-weight: 800; color: #5b7a3a; margin-bottom: 20px; font-size: 1.3rem;">NUESTRA HISTORIA</h3>
+                    <p id="about-text-1" style="font-size: 1rem; line-height: 1.8; color: #555; margin-bottom: 20px;">
+                        JJ-E nació en 2020 con la visión de democratizar la moda de calidad. Fundada por un equipo apasionado por el diseño y la sostenibilidad, nuestra tienda online se ha convertido en referente del estilo contemporáneo en España.
+                    </p>
+                    <p id="about-text-2" style="font-size: 1rem; line-height: 1.8; color: #555;">
+                        Creemos que la moda debe ser accesible, ética y expresiva. Cada prenda que ofrecemos cuenta una historia de innovación, calidad y compromiso con el planeta.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 id="about-title-2" style="font-weight: 800; color: #5b7a3a; margin-bottom: 20px; font-size: 1.3rem;">NUESTRA FILOSOFÍA</h3>
+                    <p id="about-text-3" style="font-size: 1rem; line-height: 1.8; color: #555; margin-bottom: 20px;">
+                        En JJ-E creemos que la moda es una forma de expresión personal. Cada prenda ha sido seleccionada cuidadosamente para garantizar que encuentres exactamente lo que buscas.
+                    </p>
+                    <p id="about-text-4" style="font-size: 1rem; line-height: 1.8; color: #555;">
+                        Nuestro equipo de expertos en moda trabaja constantemente para traerte las últimas tendencias y colecciones exclusivas. Desde prendas básicas hasta diseños innovadores, tenemos todo lo necesario para que te sientas seguro y cómodo con tu estilo.
+                    </p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #f9f8f3 0%, #ffffff 100%); padding: 30px; border-radius: 15px; border: 2px solid #5b7a3a; margin-bottom: 30px;">
+                <h3 id="why-title" style="font-weight: 800; color: #5b7a3a; margin-bottom: 20px; font-size: 1.3rem; text-align: center;">¿POR QUÉ ELEGIR JJ-E?</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-leaf" style="font-size: 2.5rem; color: #5b7a3a; margin-bottom: 15px;"></i>
+                        <h4 id="why-feature-1-title" style="font-weight: 700; margin-bottom: 10px;">Sostenibilidad</h4>
+                        <p id="why-feature-1-text" style="color: #666; line-height: 1.6;">Comprometidos con el medio ambiente mediante prácticas éticas y materiales sostenibles.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-tshirt" style="font-size: 2.5rem; color: #5b7a3a; margin-bottom: 15px;"></i>
+                        <h4 id="why-feature-2-title" style="font-weight: 700; margin-bottom: 10px;">Calidad Premium</h4>
+                        <p id="why-feature-2-text" style="color: #666; line-height: 1.6;">Cada prenda es seleccionada por expertos para garantizar la máxima calidad y durabilidad.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-euro-sign" style="font-size: 2.5rem; color: #5b7a3a; margin-bottom: 15px;"></i>
+                        <h4 id="why-feature-3-title" style="font-weight: 700; margin-bottom: 10px;">Precios Accesibles</h4>
+                        <p id="why-feature-3-text" style="color: #666; line-height: 1.6;">Democratizamos la moda de calidad con precios competitivos y transparentes.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-shipping-fast" style="font-size: 2.5rem; color: #5b7a3a; margin-bottom: 15px;"></i>
+                        <h4 id="why-feature-4-title" style="font-weight: 700; margin-bottom: 10px;">Envío Rápido</h4>
+                        <p id="why-feature-4-text" style="color: #666; line-height: 1.6;">Entrega express en 24-48h y devoluciones gratuitas en 30 días.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <h3 id="join-title" style="font-weight: 800; color: #5b7a3a; margin-bottom: 20px; font-size: 1.3rem;">ÚNETE A NUESTRA COMUNIDAD</h3>
+                <p id="join-desc" style="font-size: 1rem; line-height: 1.8; color: #555; margin-bottom: 25px;">
+                    Síguenos en redes sociales para estar al día de las últimas tendencias, ofertas exclusivas y contenido inspirador.
+                </p>
+                <div class="social-icons" style="display: flex; gap: 20px; justify-content: center; margin-top: 20px;">
+                    <a id="social-instagram" href="https://www.instagram.com/jj_e26/" target="_blank" title="Síguenos en Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a id="social-tiktok" href="https://www.tiktok.com/@jj_e26" target="_blank" title="Síguenos en TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a id="social-twitter" href="https://twitter.com/jj_e26" target="_blank" title="Síguenos en Twitter/X">
+                        <i class="fab fa-x-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="seccion-redes" class="redes-container hide">
+            <button onclick="volverAlInicio()" style="margin-bottom:20px; padding:12px 20px; background:#5b7a3a; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:700; font-size:0.95rem; transition:all 0.3s ease;" onmouseover="this.style.background='#3d5726'" onmouseout="this.style.background='#5b7a3a'">← VOLVER</button>
+            <h2 id="redes-title" style="font-weight: 900; margin-bottom: 30px; font-size: 1.8rem; letter-spacing: 1px;">SÍGUENOS EN REDES SOCIALES</h2>
+            <p id="redes-desc" style="font-size: 0.95rem; color: #666; margin-bottom: 30px; line-height: 1.6;">Mantente conectado con nosotros en nuestras redes sociales para ver nuestras últimas colecciones, ofertas exclusivas y contenido estilo de vida. Síguenos en Instagram, TikTok y Twitter para no perderte nada.</p>
+            <div class="redes-iconos">
+              <a href="https://www.instagram.com/jj_e26/" target="_blank" title="Instagram"><i class="fab fa-instagram" style="color: #e4405f;"></i></a>
+              <a href="https://www.tiktok.com/@jj_e26" target="_blank" title="TikTok"><i class="fab fa-tiktok" style="color: #000; cursor: pointer;"></i></a>
+              <a href="https://twitter.com/jj_e26" target="_blank" title="Twitter"><i class="fab fa-twitter" style="color: #1da1f2; cursor: pointer;"></i></a>
+            </div>
+        </div>
+
+      <div id="seccion-juego" class="hide" style="padding:30px 5%; background: linear-gradient(135deg, #ffffff 0%, #f9f8f3 100%); border:2px solid var(--color-dark); border-radius:15px; max-width:1100px; margin: 80px auto 30px auto; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; align-items: center;">
+      <button onclick="volverAlInicio()" style="margin-bottom:20px; padding:12px 20px; background:#5b7a3a; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:700; font-size:0.95rem; transition:all 0.3s ease;" onmouseover="this.style.background='#3d5726'" onmouseout="this.style.background='#5b7a3a'">← VOLVER</button>
+      <h2 id="mem-title" style="font-weight:900; margin-bottom:15px; font-size: 1.8rem; letter-spacing: 1px;">🎮 JUEGO — JUEGO DE PAREJAS</h2>
+      <p id="mem-desc" style="font-weight:700; margin-bottom:20px; color: #666; font-size: 1rem;">Pon a prueba tu memoria encontrando todas las parejas de cartas. Es un juego divertido y desafiante para poner en marcha tu mente mientras disfrutas comprando. ¡Haz clic en dos cartas para comprobar si coinciden!</p>
+
+      <div class="memory-controls">
+        <button id="mem-start">Iniciar</button>
+        <button id="mem-restart">Reiniciar</button>
+        <select id="mem-difficulty" style="margin-left:20px; padding:8px; border-radius:5px; border:2px solid var(--color-dark);">
+          <option value="easy">Fácil (4x2 - 8 cartas)</option>
+          <option value="medium">Medio (4x3 - 12 cartas)</option>
+          <option value="hard">Difícil (4x4 - 16 cartas)</option>
+        </select>
+        <div style="margin-left:20px; font-weight:800; color: #404060;">Movimientos: <span id="mem-moves">0</span></div>
+        <div style="margin-left:20px; font-weight:800; color: #404060;">Tiempo: <span id="mem-timer">00:00</span></div>
+        <div style="margin-left:20px; font-weight:800; color: #404060;">Puntuación: <span id="mem-score">0</span></div>
+      </div>
+
+      <div id="memory-board" class="memory-board" aria-live="polite"></div>
+    </div>
+
+      <div id="seccion-carrito" class="carrito-section hide">
+          <button onclick="volverAlInicio()" style="margin-bottom:20px; padding:12px 20px; background:#5b7a3a; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:700; font-size:0.95rem; transition:all 0.3s ease;" onmouseover="this.style.background='#3d5726'" onmouseout="this.style.background='#5b7a3a'">← VOLVER</button>
+          <h2 id="carrito-title">MI CARRITO</h2>
+          <div class="carrito-tabla">
+              <table id="tabla-carrito">
+                  <thead>
+                      <tr>
+                          <th id="carrito-header-producto">Producto</th>
+                          <th id="carrito-header-precio">Precio</th>
+                          <th id="carrito-header-cantidad">Cantidad</th>
+                          <th id="carrito-header-subtotal">Subtotal</th>
+                          <th id="carrito-header-accion">Acción</th>
+                      </tr>
+                  </thead>
+                  <tbody id="items-carrito"></tbody>
+              </table>
+          </div>
+          <div id="carrito-vacio" class="carrito-vacio">
+              <p id="carrito-empty-text">Tu carrito está vacío</p>
+          </div>
+          <div class="carrito-resumen">
+              <div class="resumen-fila"><span id="label-subtotal">Subtotal:</span><span id="subtotal">0€</span></div>
+              <div class="resumen-fila"><span id="label-envio">Envío:</span><span id="envio">5€</span></div>
+              <div class="resumen-fila"><span id="label-impuestos">Impuestos (IVA 21%):</span><span id="impuestos">0€</span></div>
+              <div class="resumen-total"><span id="label-total">Total:</span><span id="total">0€</span></div>
+              <button id="btn-pagar" class="btn-comprar" onclick="abrirPasarelaPago()">PROCEDER AL PAGO</button>
+          </div>
+      </div>
+      <div id="modal-pago" class="hide" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; display: flex; align-items: center; justify-content: center;">
+    <div style="max-width: 450px; background: white; padding: 30px; border-radius: 20px; text-align: center;">
+        <h2 id="modal-title" style="margin-bottom: 20px; font-weight: 900;">MÉTODOS DE PAGO</h2>
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+            <button id="btn-modal-bizum" onclick="procesarPago('Bizum')" style="background: #fe3449; color: white; padding: 12px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer;">Pagar con Bizum</button>
+            <button id="btn-modal-card" onclick="procesarPago('Tarjeta')" style="background: #1f1f1f; color: white; padding: 12px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer;">Tarjeta de Crédito</button>
+            <button id="btn-modal-cancel" onclick="cerrarPasarelaPago()" style="background: none; border: none; text-decoration: underline; cursor: pointer;">Cancelar</button>
+        </div>
+    </div>
+</div>
+    </section>
+
+  </main>
+
+  <footer style="color: #fff; padding: 50px 5%; margin-top: 60px;">
+    <div style="max-width: 1200px; margin: 0 auto; position: relative;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+        
+        <!-- Sección sobre nosotros -->
+        <div style="animation: fadeInUp 0.8s ease-out;">
+          <h3 id="footer-about-heading" style="font-weight: 900; font-size: 1.2rem; margin-bottom: 20px; color: #5b7a3a; letter-spacing: 1px;">SOBRE NOSOTROS</h3>
+          <ul style="list-style: none; padding: 0;">
+            <li style="margin-bottom: 10px;"><a id="footer-about-link" href="#seccion-nosotros" class="nav-link" style="color: #bbb; text-decoration: none; font-weight: 700; transition: all 0.3s ease;"><i class="fas fa-info-circle" style="margin-right: 8px; color: #5b7a3a;"></i>Conócenos</a></li>
+            <li style="margin-bottom: 10px;"><a id="footer-sustainability-link" href="#seccion-sostenibilidad" class="nav-link" style="color: #bbb; text-decoration: none; font-weight: 700; transition: all 0.3s ease;"><i class="fas fa-leaf" style="margin-right: 8px; color: #5b7a3a;"></i>Sostenibilidad</a></li>
+            <li style="margin-bottom: 10px;"><a id="footer-social-link" href="#seccion-redes" class="nav-link" style="color: #bbb; text-decoration: none; font-weight: 700; transition: all 0.3s ease;"><i class="fas fa-share-alt" style="margin-right: 8px; color: #5b7a3a;"></i>Redes Sociales</a></li>
+          </ul>
+        </div>
+
+        <!-- Sección de contacto -->
+        <div style="animation: fadeInUp 0.9s ease-out;">
+          <h3 id="footer-contact-heading" style="font-weight: 900; font-size: 1.2rem; margin-bottom: 20px; color: #5b7a3a; letter-spacing: 1px;">CONTACTO</h3>
+          <ul style="list-style: none; padding: 0;">
+            <li style="margin-bottom: 12px;"><i class="fas fa-envelope" style="color: #5b7a3a; margin-right: 10px; transition: all 0.3s ease;"></i> <a href="mailto:info@jj-e.com" style="color: #bbb; text-decoration: none; transition: all 0.3s ease;">info@jj-e.com</a></li>
+            <li style="margin-bottom: 12px;"><i class="fas fa-phone" style="color: #5b7a3a; margin-right: 10px; transition: all 0.3s ease;"></i> <a href="tel:+34666777888" style="color: #bbb; text-decoration: none; transition: all 0.3s ease;">+34 641 006 135</a></li>
+            <li style="margin-bottom: 12px;"><i class="fas fa-map-marker-alt" style="color: #5b7a3a; margin-right: 10px; transition: all 0.3s ease;"></i> <span style="color: #bbb;">Madrid, España</span></li>
+          </ul>
+        </div>
+
+        <!-- Sección de navegación rápida -->
+        <div style="animation: fadeInUp 1s ease-out;">
+          <h3 id="footer-navigation-heading" style="font-weight: 900; font-size: 1.2rem; margin-bottom: 20px; color: #5b7a3a; letter-spacing: 1px;">NAVEGACIÓN</h3>
+          <ul style="list-style: none; padding: 0;">
+            <li style="margin-bottom: 10px;"><a id="footer-home-link" href="#welcome-section" class="nav-link" style="color: #bbb; text-decoration: none; font-weight: 700; transition: all 0.3s ease;"><i class="fas fa-home" style="margin-right: 8px; color: #5b7a3a;"></i>Inicio</a></li>
+            <li style="margin-bottom: 10px;"><a id="footer-sustainability-nav-link" href="#seccion-sostenibilidad" class="nav-link" style="color: #bbb; text-decoration: none; font-weight: 700; transition: all 0.3s ease;"><i class="fas fa-leaf" style="margin-right: 8px; color: #5b7a3a;"></i>Sostenibilidad</a></li>
+            <li style="margin-bottom: 10px;"><a id="footer-social-nav-link" href="#seccion-redes" class="nav-link" style="color: #bbb; text-decoration: none; font-weight: 700; transition: all 0.3s ease;"><i class="fas fa-share-alt" style="margin-right: 8px; color: #5b7a3a;"></i>Redes Sociales</a></li>
+            <li style="margin-bottom: 10px;"><a id="footer-game-link" href="#seccion-juego" class="nav-link" style="color: #bbb; text-decoration: none; font-weight: 700; transition: all 0.3s ease;"><i class="fas fa-gamepad" style="margin-right: 8px; color: #5b7a3a;"></i>Juego</a></li>
+            <li style="margin-bottom: 10px;"><a id="footer-cart-link" href="#seccion-carrito" class="nav-link" style="color: #bbb; text-decoration: none; font-weight: 700; transition: all 0.3s ease;"><i class="fas fa-shopping-cart" style="margin-right: 8px; color: #5b7a3a;"></i>Carrito</a></li>
+          </ul>
+        </div>
+
+        <!-- Sección de pago y envío -->
+        <div style="animation: fadeInUp 1.1s ease-out;">
+          <h3 id="footer-shipping-heading" style="font-weight: 900; font-size: 1.2rem; margin-bottom: 20px; color: #5b7a3a; letter-spacing: 1px;">ENVÍO Y PAGO</h3>
+          <p id="shipping-text" style="font-size: 0.9rem; line-height: 1.7; color: #bbb; margin-bottom: 15px;">Enviamos a toda España con nuestros socios logísticos de confianza. Métodos de pago seguros: Tarjeta de Crédito, Bizum y Transferencia bancaria.</p>
+          <div class="social-icons" style="display: flex; gap: 15px; margin-top: 15px;">
+            <i class="fas fa-credit-card" style="font-size: 1.8rem; color: #5b7a3a;"></i>
+            <i class="fas fa-truck" style="font-size: 1.8rem; color: #5b7a3a;"></i>
+            <i class="fas fa-shield-alt" style="font-size: 1.8rem; color: #5b7a3a;"></i>
+          </div>
+        </div>
+
+      </div>
+
+      <hr style="border: none; border-top: 2px solid #444; margin: 40px 0;">
+
+      <!-- Sección inferior del footer -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; animation: fadeInUp 1.3s ease-out;">
+        <p style="font-size: 0.85rem; color: #999;">© 2026 JJ-E Tienda Online.</p>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/jj_e26/" target="_blank" title="Síguenos en Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://www.tiktok.com/@jj_e26" target="_blank" title="Síguenos en TikTok">
+            <i class="fab fa-tiktok"></i>
+          </a>
+          <a href="https://twitter.com/jj_e26" target="_blank" title="Síguenos en Twitter/X">
+            <i class="fab fa-x-twitter"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <script>
+    /* Variables globales */
+    let currentLang = 'es';
+    let currentCurrency = 'EUR';
+    let languageSelect = null;
+    let currencySelect = null;
+    
+    const prendasHombre = [
+      { 
+        id: 1, titulo: 'Chaqueta Denim', img: 'img/descarga2.jpg',
+        nombreCorto: 'Denim',
+        galeria: [
+          { src: 'img/descarga2.jpg', price: '40€', info: 'Color azul, tejido denim resistente' },
+          { src: 'img/deni1.jpg', price: '50€', info: 'Detalle lavado y costuras reforzadas' },
+          { src: 'img/deni2.jpg', price: '65€', info: 'Edición con forro interior extra' },
+          { src: 'img/deni3.jpg', price: '75€', info: 'Acabado premium y botones metálicos' },
+          { src: 'img/deni4.jpg', price: '85€', info: 'Modelo tope de gama, corte clásico' }
+        ],
+        detalle: 'Esta chaqueta vaquera azul oscuro de corte clásico presenta refuerzos en las costuras para mayor durabilidad. Perfecta para un estilo urbano casual, resistente al desgaste diario y con un lavado vintage que añade carácter único a tu outfit.',
+        detalleEn: 'This dark blue denim jacket in classic cut features reinforced seams for greater durability. Perfect for casual urban style, resistant to daily wear and with vintage washing that adds unique character to your outfit.',
+        materiales: ['Denim 100% Algodón (duradero)', 'Botones metálicos reforzados', 'Tintado índigo natural'],
+        usos: ['Outfit casual diario', 'Capa de entretiempo', 'Resistente para exteriores'],
+        precios: '35€ - 85€', ventajas: ['Altamente duradera', 'Estilo atemporal', 'Fácil de combinar'],
+        tallas: ['S', 'M', 'L', 'XL', 'XXL']
+      },
+      { 
+        id: 2, titulo: 'Polo Piqué', img: 'img/descarga3.jpg',
+        nombreCorto: 'Polo',
+        galeria: [
+          { src: 'img/descarga3.jpg', price: '25€', info: 'Piqué clásico, ajuste regular' },
+          { src: 'img/polo1.jpg', price: '30€', info: 'Piqué con refuerzos en cuello' },
+          { src: 'img/polo2.jpg', price: '35€', info: 'Tejido transpirable mejorado' },
+          { src: 'img/polo3.jpg', price: '40€', info: 'Acabado premium, costura reforzada' },
+          { src: 'img/polo4.jpg', price: '45€', info: 'Edición limitada con detalles en contraste' }
+        ],
+        detalle: 'Este polo piqué en color blanco ofrece un diseño deportivo con cuello acanalado y tejido transpirable que mantiene fresco durante todo el día. Ideal para looks elegantes y cómodos en eventos semi-formales o salidas casuales.',
+        detalleEn: 'This white pique polo offers a sporty design with ribbed collar and breathable fabric that keeps you cool all day. Ideal for elegant and comfortable looks at semi-formal events or casual outings.',
+        materiales: ['Algodón Piqué Premium', 'Cuello acanalado', 'Elastano para ajuste'],
+        usos: ['Eventos semi-formales', 'Oficina', 'Uso diario sofisticado'],
+        precios: '25€ - 45€', ventajas: ['Tejido fresco', 'Mantiene la forma tras lavados', 'Ajuste cómodo'],
+        tallas: ['S', 'M', 'L', 'XL', 'XXL']
+      },
+      { 
+        id: 3, titulo: 'Pantalón Chino', img: 'img/descarga4.jpg',
+        nombreCorto: 'Chino',
+        galeria: [
+          { src: 'img/descarga4.jpg', price: '30€', info: 'Chino básico, elasticidad ligera' },
+          { src: 'img/chino1.jpg', price: '40€', info: 'Corte slim con refuerzos en bolsillos' },
+          { src: 'img/chino2.jpg', price: '50€', info: 'Tejido de mayor densidad y acabado' },
+          { src: 'img/chino3.jpg', price: '60€', info: 'Modelo premium con forro parcial' },
+          { src: 'img/chino4.jpg', price: '65€', info: 'Edición con detalles de costura especial' }
+        ],
+        detalle: 'Pantalón chino beige de corte slim fit con tela stretch que combina elegancia profesional con máxima comodidad. Sus bolsillos reforzados y pliegues perfectos lo hacen ideal para oficinas modernas y ocasiones sociales.',
+        detalleEn: 'Beige chino pant in slim fit with stretch fabric that combines professional elegance with maximum comfort. Its reinforced pockets and perfect pleats make it ideal for modern offices and social occasions.',
+        materiales: ['Sarga de algodón alta densidad', 'Tejido stretch', 'Bolsillos reforzados'],
+        usos: ['Oficina y trabajo', 'Cenas sociales', 'Moda urbana versátil'],
+        precios: '30€ - 65€', ventajas: ['Libertad de movimiento', 'Versatilidad día/noche', 'Fácil planchado'],
+        tallas: ['S', 'M', 'L', 'XL', 'XXL']
+      },
+      { 
+        id: 5, titulo: 'Camisa Oxford', img: 'img/camisaoxford1.jpeg',
+        nombreCorto: 'Camisa',
+        galeria: [
+          { src: 'img/camisaoxford1.jpeg', price: '35€', info: 'Oxford clásico, ajuste regular' },
+          { src: 'img/camisaoxford2.jpeg', price: '45€', info: 'Tejido reforzado en cuello y puños' },
+          { src: 'img/camisaoxford3.jpeg', price: '55€', info: 'Modelo slim fit con botones premium' },
+          { src: 'img/camisaoxford4.jpeg', price: '65€', info: 'Edición con bolsillo discreto' },
+          { src: 'img/camisaoxford5.jpeg', price: '75€', info: 'Versión premium con forro interior' }
+        ],
+        detalle: 'Camisa Oxford azul claro de algodón premium con botones nacarados y cuello italiano. Su tejido suave y transpirable la hace perfecta para reuniones de negocios o salidas informales, manteniendo un aspecto impecable todo el día.',
+        detalleEn: 'Light blue Oxford premium cotton shirt with mother-of-pearl buttons and Italian collar. Its soft and breathable fabric makes it perfect for business meetings or informal outings, maintaining an impeccable appearance all day.',
+        materiales: ['Algodón Oxford 100%', 'Botones nacarados', 'Costuras reforzadas'],
+        usos: ['Oficina y reuniones', 'Eventos sociales', 'Estilo smart casual'],
+        precios: '35€ - 75€', ventajas: ['Tejido transpirable', 'Mantiene la forma', 'Versátil para cualquier ocasión'],
+        tallas: ['S', 'M', 'L', 'XL', 'XXL']
+      },
+      { 
+        id: 6, titulo: 'Sudadera Hoodie', img: 'img/sudadera2.jpg',
+        nombreCorto: 'Hoodie',
+        galeria: [
+          { src: 'img/sudadera2.jpg', price: '28€', info: 'Hoodie básico con capucha' },
+          { src: 'img/sudadera1.jpeg', price: '38€', info: 'Tejido más grueso y cálido' },
+          { src: 'img/sudadera3.jpeg', price: '48€', info: 'Modelo con bolsillo canguro' },
+          { src: 'img/sudadera4.jpeg', price: '58€', info: 'Edición con detalles reflectantes' },
+          { src: 'img/sudadera5.jpeg', price: '68€', info: 'Versión premium con forro polar' }
+        ],
+        detalle: 'Sudadera gris con capucha y bolsillo canguro, confeccionada en algodón orgánico suave. Su diseño urbano con ribetes elásticos en mangas y cintura la convierte en la prenda ideal para días frescos o sesiones de deporte urbano.',
+        detalleEn: 'Gray hoodie with hood and kangaroo pocket, made from soft organic cotton. Its urban design with elastic cuffs on sleeves and waist makes it the ideal garment for cool days or urban sports sessions.',
+        materiales: ['Algodón orgánico', 'Poliéster reciclado', 'Forro polar opcional'],
+        usos: ['Deporte y ocio', 'Uso diario casual', 'Capas de abrigo ligeras'],
+        precios: '28€ - 68€', ventajas: ['Muy cómoda', 'Resistente al desgaste', 'Fácil de combinar'],
+        tallas: ['S', 'M', 'L', 'XL', 'XXL']
+      },
+      { 
+        id: 7, titulo: 'Pantalón Vaquero', img: 'img/vaquero1.jpeg',
+        nombreCorto: 'Vaquero',
+        galeria: [
+          { src: 'img/vaquero1.jpeg', price: '45€', info: 'Vaquero clásico straight fit' },
+          { src: 'img/vaquero2.jpeg', price: '55€', info: 'Corte slim con elasticidad' },
+          { src: 'img/vaquero3.jpeg', price: '65€', info: 'Tejido premium más resistente' },
+          { src: 'img/vaquero4.jpeg', price: '75€', info: 'Modelo con detalles desgastados' },
+          { src: 'img/vaquero5.jpeg', price: '85€', info: 'Edición limitada vintage' }
+        ],
+        detalle: 'Pantalón vaquero negro de corte recto con denim resistente y bolsillos funcionales. Su lavado oscuro y costuras reforzadas ofrecen durabilidad excepcional, perfecto para un estilo casual moderno que combina con cualquier top.',
+        detalleEn: 'Black straight-cut denim pant with resistant fabric and functional pockets. Its dark wash and reinforced seams offer exceptional durability, perfect for a modern casual style that combines with any top.',
+        materiales: ['Denim 100% algodón', 'Tejido stretch', 'Remaches metálicos'],
+        usos: ['Estilo casual diario', 'Salidas informales', 'Combinable con cualquier prenda'],
+        precios: '45€ - 85€', ventajas: ['Duradero y resistente', 'Cómodo todo el día', 'Estilo atemporal'],
+        tallas: ['S', 'M', 'L', 'XL', 'XXL']
+      },
+      { 
+        id: 8, titulo: 'Jersey Punto', img: 'img/jerseypunto2.jpeg',
+        nombreCorto: 'Jersey',
+        galeria: [
+          { src: 'img/jerseypunto2.jpeg', price: '32€', info: 'Jersey de punto fino' },
+          { src: 'img/jerseypunto3.jpeg', price: '42€', info: 'Tejido más grueso y cálido' },
+          { src: 'img/jerseypunto4.jpeg', price: '52€', info: 'Modelo con cuello alto' },
+          { src: 'img/jerseypunto5.jpeg', price: '62€', info: 'Edición con detalles tejidos' }
+        ],
+        detalle: 'Jersey de punto fino en gris claro con cuello redondo. Tejido suave y transpirable, perfecto para usar en capas o como prenda principal en climas templados. Combinable con cualquier look casual o semi-formal.',
+        detalleEn: 'Fine knit jersey in light gray with round neck. Soft and breathable fabric, perfect for layering or as a main garment in temperate climates. Perfect for combining with any casual or semi-formal look.',
+        materiales: ['Algodón 50%', 'Acrílico 50%', 'Suave al tacto'],
+        usos: ['Uso diario', 'Layering', 'Eventos casuales'],
+        precios: '32€ - 62€', ventajas: ['Suave al tacto', 'Transpirable', 'Muy cómodo'],
+        tallas: ['S', 'M', 'L', 'XL', 'XXL']
+      },
+      { 
+        id: 9, titulo: 'Zapatos Derbies', img: 'img/zapatos1.jpeg',
+        nombreCorto: 'Derbies',
+        galeria: [
+          { src: 'img/zapatos1.jpeg', price: '65€', info: 'Derbies clásicos en negro' },
+          { src: 'img/zapatos2.jpeg', price: '75€', info: 'Modelo en marrón con hebilla' },
+          { src: 'img/zapatos3.jpeg', price: '85€', info: 'Versión premium con suela reforzada' },
+          { src: 'img/zapatos4.jpeg', price: '95€', info: 'Edición con detalles grabados' },
+          { src: 'img/zapatos5.jpeg', price: '105€', info: 'Modelo artesanal de cuero' }
+        ],
+        detalle: 'Zapatos derby marrones en cuero genuino con cordones y suela de goma antideslizante. Su diseño clásico con perforaciones decorativas combina elegancia atemporal con comodidad diaria, perfectos para oficinas o eventos formales.',
+        detalleEn: 'Brown derby shoes in genuine leather with laces and non-slip rubber sole. Its classic design with decorative perforations combines timeless elegance with daily comfort, perfect for offices or formal events.',
+        materiales: ['Cuero vacuno premium', 'Suela de goma antideslizante', 'Plantilla ortopédica'],
+        usos: ['Oficina y eventos', 'Cenas sociales', 'Estilo business casual'],
+        precios: '65€ - 105€', ventajas: ['Cómodos todo el día', 'Duraderos', 'Estilo clásico atemporal'],
+        tallas: ['39', '40', '41', '42', '43', '44', '45']
+      },
+      { 
+        id: 10, titulo: 'Abrigo Trench', img: 'img/abrigo1.jpeg',
+        nombreCorto: 'Trench',
+        galeria: [
+          { src: 'img/abrigo1.jpeg', price: '120€', info: 'Trench clásico beige' },
+          { src: 'img/abrigo2.jpeg', price: '140€', info: 'Modelo con cinturón ajustable' },
+          { src: 'img/abrigo3.jpeg', price: '160€', info: 'Versión premium impermeable' },
+          { src: 'img/abrigo4.jpeg', price: '180€', info: 'Edición con forro térmico' },
+          { src: 'img/abrigo5.jpeg', price: '200€', info: 'Modelo largo elegante' }
+        ],
+        detalle: 'Abrigo trench beige con cinturón ajustable y capucha desmontable. Fabricado en gabardina impermeable con forro térmico, este clásico inglés ofrece protección contra la lluvia mientras mantiene un estilo sofisticado y versátil.',
+        detalleEn: 'Beige trench coat with adjustable belt and detachable hood. Made in waterproof gabardine with thermal lining, this English classic offers protection against rain while maintaining a sophisticated and versatile style.',
+        materiales: ['Algodón gabardina', 'Forro térmico', 'Botones metálicos resistentes'],
+        usos: ['Abrigo de entretiempo', 'Eventos formales', 'Protección contra lluvia'],
+        precios: '120€ - 200€', ventajas: ['Altamente resistente', 'Estilo icónico', 'Versátil para estaciones'],
+        tallas: ['S', 'M', 'L', 'XL', 'XXL']
+      }
+    ];
+
+    const prendasMujer = [
+      {
+        id: 4, titulo: 'Cárdigan Trenzado', img: 'img/mujer2.jpg',
+        nombreCorto: 'Cárdigan',
+        galeria: [
+          { src: 'img/mujer2.jpg', price: '20€', info: 'Punto suave, color neutro' },
+          { src: 'img/cardi.jpg', price: '30€', info: 'Textura trenzada visible' },
+          { src: 'img/cardi2.jpg', price: '40€', info: 'Versión con botones decorativos' },
+          { src: 'img/cardi3.jpg', price: '50€', info: 'Forro interior ligero' },
+          { src: 'img/cardi4.jpg', price: '60€', info: 'Edición premium, mayor densidad' }
+        ],
+        detalle: 'Cardigan verde oliva de punto grueso con botones de madera y bolsillos delanteros. Su tejido trenzado proporciona calidez extra, convirtiéndolo en la prenda perfecta para capas en otoño o como alternativa cómoda al abrigo.',
+        detalleEn: 'Olive green chunky knit cardigan with wooden buttons and front pockets. Its braided fabric provides extra warmth, making it the perfect garment for layering in autumn or as a comfortable alternative to the coat.',
+        materiales: ['Acrílico (suave y resistente)', 'Algodón (transpirable)', 'Lana Merina (calidez máxima)'],
+        usos: ['Ideal para otoño e invierno', 'Outfits diarios o salidas informales', 'Combina con básicos o vaqueros'],
+        precios: '20€ - 60€', ventajas: ['Muy cómodo y versátil', 'Cálido sin ser pesado', 'Fácil de combinar'],
+        tallas: ['XS', 'S', 'M', 'L', 'XL']
+      },
+      {
+        id: 5, titulo: 'Blusa Satinada', img: 'img/mujer3.jpg',
+        nombreCorto: 'Blusa',
+        galeria: [
+          { src: 'img/mujer3.jpg', price: '25€', info: 'Acabado satinado clásico' },
+          { src: 'img/sati1.jpg', price: '35€', info: 'Detalle de costura fina' },
+          { src: 'img/sati2.jpg', price: '45€', info: 'Corte con caída mejorada' },
+          { src: 'img/sati3.jpg', price: '50€', info: 'Tejido premium con brillo extra' },
+          { src: 'img/sati4.jpg', price: '55€', info: 'Edición especial con botones nácar' }
+        ],
+        detalle: 'Blusa rosa palo con mangas abullonadas y escote en V delicado. Tejido satén fluido que cae elegantemente, añadiendo un toque romántico y sofisticado a cualquier outfit de día o noche.',
+        detalleEn: 'Blush pink blouse with puffed sleeves and delicate V-neck. Fluid satin fabric that falls elegantly, adding a romantic and sophisticated touch to any day or night outfit.',
+        materiales: ['Seda sintética premium', 'Botones de nácar', 'Acabado satinado'],
+        usos: ['Cenas elegantes', 'Looks profesionales', 'Eventos especiales'],
+        precios: '25€ - 55€', ventajas: ['Elegancia instantánea', 'No se arruga fácilmente', 'Ajuste favorecedor'],
+        tallas: ['XS', 'S', 'M', 'L', 'XL']
+      },
+      {
+        id: 6, titulo: 'Falda Plisada', img: 'img/mujer4.jpg',
+        nombreCorto: 'Falda',
+        galeria: [
+          { src: 'img/mujer4.jpg', price: '35€', info: 'Plisado clásico, forro cómodo' },
+          { src: 'img/falda1.jpg', price: '45€', info: 'Plisado fino con caída elegante' },
+          { src: 'img/falda2.jpg', price: '55€', info: 'Tejido resistente al arrugado' },
+          { src: 'img/falda3.jpg', price: '65€', info: 'Corte midi con detalles de costura' },
+          { src: 'img/falda4.jpg', price: '70€', info: 'Edición premium, tejido de gasa' }
+        ],
+        detalle: 'Falda midi negra con tablas plisadas que crean movimiento dramático al caminar. Su cintura elástica y tela ligera la hacen cómoda para el uso diario, perfecta para looks elegantes o bohemios.',
+        detalleEn: 'Black midi skirt with pleated panels that create dramatic movement when walking. Its elastic waist and light fabric make it comfortable for daily use, perfect for elegant or bohemian looks.',
+        materiales: ['Gasa plisada alta calidad', 'Cintura elástica confort', 'Forro interior suave'],
+        usos: ['Eventos y ceremonias', 'Look moderno con zapatillas', 'Oficina con tacones'],
+        precios: '35€ - 70€', ventajas: ['Estiliza la figura', 'Cintura elástica cómoda', 'Prenda muy versátil'],
+        tallas: ['XS', 'S', 'M', 'L', 'XL']
+      },
+      {
+        id: 7, titulo: 'Vestido Midi Floral', img: 'img/vestido1.jpeg',
+        nombreCorto: 'Vestido Floral',
+        galeria: [
+          { src: 'img/vestido1.jpeg', price: '45€', info: 'Estampado floral primaveral' },
+          { src: 'img/vestido2.jpeg', price: '55€', info: 'Corte evasé cómodo' },
+          { src: 'img/vestido3.jpeg', price: '65€', info: 'Tejido ligero transpirable' },
+          { src: 'img/vestido4.jpeg', price: '75€', info: 'Versión con cinturón incluido' },
+          { src: 'img/vestido5.jpeg', price: '85€', info: 'Edición premium con detalles bordados' }
+        ],
+        detalle: 'Vestido midi floral en tonos pastel con mangas cortas y corte A. Su estampado delicado y tela ligera lo convierten en una opción versátil para bodas, citas o días soleados de primavera.',
+        detalleEn: 'Midi floral dress in pastel tones with short sleeves and A-line cut. Its delicate print and light fabric make it a versatile option for weddings, dates, or sunny spring days.',
+        materiales: ['Algodón orgánico', 'Tinte natural', 'Cierre invisible'],
+        usos: ['Eventos primaverales', 'Citas casuales', 'Oficina informal'],
+        precios: '45€ - 85€', ventajas: ['Cómodo todo el día', 'Estampado único', 'Versátil para estaciones'],
+        tallas: ['XS', 'S', 'M', 'L', 'XL']
+      },
+      {
+        id: 8, titulo: 'Pantalón Palazzo', img: 'img/palazzo1.jpeg',
+        nombreCorto: 'Palazzo',
+        galeria: [
+          { src: 'img/palazzo1.jpeg', price: '40€', info: 'Corte amplio elegante' },
+          { src: 'img/palazzo2.jpeg', price: '50€', info: 'Tejido fluido y ligero' },
+          { src: 'img/palazzo3.jpeg', price: '60€', info: 'Con bolsillo laterales' },
+          { src: 'img/palazzo4.jpeg', price: '70€', info: 'Versión cropped' },
+          { src: 'img/palazzo5.jpeg', price: '80€', info: 'Edición premium con pliegues' }
+        ],
+        detalle: 'Pantalón palazzo blanco de corte amplio con tela fluida que crea silueta elegante. Sus bolsillos laterales y cintura alta ofrecen comodidad y estilo, ideal para oficinas modernas o salidas nocturnas.',
+        detalleEn: 'White palazzo pant with wide cut and fluid fabric that creates an elegant silhouette. Its side pockets and high waist offer comfort and style, ideal for modern offices or night outings.',
+        materiales: ['Crepe ligero', 'Cintura elástica', 'Tejido antiarrugas'],
+        usos: ['Oficina moderna', 'Eventos formales', 'Looks urbanos'],
+        precios: '40€ - 80€', ventajas: ['Cómodo y elegante', 'Cae perfecto', 'Muy versátil'],
+        tallas: ['XS', 'S', 'M', 'L', 'XL']
+      },
+      {
+        id: 9, titulo: 'Chaqueta Cuero Sintético', img: 'img/chaqueta1.jpeg',
+        nombreCorto: 'Chaqueta Cuero',
+        galeria: [
+          { src: 'img/chaqueta1.jpeg', price: '65€', info: 'Cuero sintético resistente' },
+          { src: 'img/chaqueta2.jpeg', price: '75€', info: 'Cierre asimétrico' },
+          { src: 'img/chaqueta3.jpeg', price: '85€', info: 'Con detalles metálicos' },
+          { src: 'img/chaqueta4.jpeg', price: '95€', info: 'Forro interior térmico' },
+          { src: 'img/chaqueta5.jpeg', price: '105€', info: 'Edición limitada negra' }
+        ],
+        detalle: 'Chaqueta de cuero sintético negra con detalles metálicos y cierre asimétrico. Su corte moderno y forro interno suave añade actitud rockera a cualquier conjunto, perfecta para noches urbanas.',
+        detalleEn: 'Black synthetic leather jacket with metallic details and asymmetric zipper. Its modern cut and soft inner lining adds rocker attitude to any set, perfect for urban nights.',
+        materiales: ['Cuero sintético premium', 'Forro térmico', 'Cremallera metálica'],
+        usos: ['Looks urbanos', 'Conciertos y eventos', 'Estilo casual moderno'],
+        precios: '65€ - 105€', ventajas: ['Resistente al agua', 'Duradera', 'Estilo atemporal'],
+        tallas: ['XS', 'S', 'M', 'L', 'XL']
+      },
+      {
+        id: 10, titulo: 'Top Asimétrico', img: 'img/top1.jpeg',
+        nombreCorto: 'Top Asimétrico',
+        galeria: [
+          { src: 'img/top1.jpeg', price: '18€', info: 'Corte asimétrico moderno' },
+          { src: 'img/top2.jpeg', price: '25€', info: 'Tejido elástico cómodo' },
+          { src: 'img/top3.jpeg', price: '32€', info: 'Con detalle de nudo' },
+          { src: 'img/top4.jpeg', price: '38€', info: 'Versión crop' },
+          { src: 'img/top5.jpeg', price: '45€', info: 'Edición con transparencias' }
+        ],
+        detalle: 'Top asimétrico rojo con hombro descubierto y tela elástica que se adapta perfectamente. Su diseño contemporáneo añade un toque dramático y moderno a looks casuales o de fiesta.',
+        detalleEn: 'Red asymmetric top with bare shoulder and elastic fabric that adapts perfectly. Its contemporary design adds a dramatic and modern touch to casual or party looks.',
+        materiales: ['Modal suave', 'Tejido elástico', 'Acabado satinado'],
+        usos: ['Looks urbanos', 'Bajo chaquetas', 'Estilo contemporáneo'],
+        precios: '18€ - 45€', ventajas: ['Muy cómodo', 'Seca rápido', 'Fácil de combinar'],
+        tallas: ['XS', 'S', 'M', 'L', 'XL']
+      },
+      {
+        id: 11, titulo: 'Abrigo Trench Mujer', img: 'img/abrigo_mujer1.jpeg',
+        nombreCorto: 'Trench Mujer',
+        galeria: [
+          { src: 'img/abrigo_mujer1.jpeg', price: '95€', info: 'Trench clásico beige' },
+          { src: 'img/abrigo_mujer2.jpeg', price: '110€', info: 'Con cinturón ajustable' },
+          { src: 'img/abrigo_mujer3.jpeg', price: '125€', info: 'Tejido impermeable' },
+          { src: 'img/abrigo_mujer4.jpeg', price: '140€', info: 'Versión acampanada' },
+          { src: 'img/abrigo_mujer5.jpeg', price: '155€', info: 'Edición premium con botones dorados' }
+        ],
+        detalle: 'Abrigo trench camel con cinturón doble y botones dorados. Versión femenina del clásico inglés con corte entallado, ideal para transiciones estacionales con estilo atemporal.',
+        detalleEn: 'Camel trench coat with double belt and gold buttons. Feminine version of the English classic with fitted cut, ideal for seasonal transitions with timeless style.',
+        materiales: ['Gabardina premium', 'Cinturón incluido', 'Botones resistentes'],
+        usos: ['Abrigo diario', 'Eventos formales', 'Looks profesionales'],
+        precios: '95€ - 155€', ventajas: ['Resistente al agua', 'Cálido y ligero', 'Estilo icónico'],
+        tallas: ['XS', 'S', 'M', 'L', 'XL']
+      },
+      {
+        id: 12, titulo: 'Mono Enterizo', img: 'img/mono1.jpeg',
+        nombreCorto: 'Mono',
+        galeria: [
+          { src: 'img/mono1.jpeg', price: '55€', info: 'Mono corto cómodo' },
+          { src: 'img/mono2.jpeg', price: '65€', info: 'Tejido elástico' },
+          { src: 'img/mono3.jpeg', price: '75€', info: 'Con abertura lateral' },
+          { src: 'img/mono4.jpeg', price: '85€', info: 'Versión larga' },
+          { src: 'img/mono5.jpeg', price: '95€', info: 'Edición con cinturón' }
+        ],
+        detalle: 'Mono enterizo negro con cuello halter y abertura lateral. Su tela elástica y diseño versátil lo hace perfecto para eventos formales, salidas nocturnas o incluso el trabajo en entornos creativos.',
+        detalleEn: 'Black jumpsuit with halter neck and side slit. Its elastic fabric and versatile design make it perfect for formal events, night outings, or even work in creative environments.',
+        materiales: ['Mezcla algodón-elastano', 'Cierre trasero', 'Tejido transpirable'],
+        usos: ['Oficina moderna', 'Eventos casuales', 'Looks urbanos'],
+        precios: '55€ - 95€', ventajas: ['Cómodo todo el día', 'Ajuste perfecto', 'Muy versátil'],
+        tallas: ['XS', 'S', 'M', 'L', 'XL']
+      },
+      {
+        id: 13, titulo: 'Chaleco Punto', img: 'img/chaleco1.jpeg',
+        nombreCorto: 'Chaleco',
+        galeria: [
+          { src: 'img/chaleco1.jpeg', price: '28€', info: 'Punto fino elegante' },
+          { src: 'img/chaleco2.jpeg', price: '35€', info: 'Tejido grueso cálido' },
+          { src: 'img/chaleco3.jpeg', price: '42€', info: 'Con botones decorativos' },
+          { src: 'img/chaleco4.jpeg', price: '48€', info: 'Versión cropped' },
+          { src: 'img/chaleco5.jpeg', price: '55€', info: 'Edición con textura' }
+        ],
+        detalle: 'Chaleco de punto gris con botones frontales y tejido chunky. Capa intermedia perfecta para añadir calidez sin volumen, ideal para layering en climas variables o como prenda independiente.',
+        detalleEn: 'Gray knit vest with front buttons and chunky fabric. Perfect intermediate layer to add warmth without bulk, ideal for layering in variable climates or as an independent garment.',
+        materiales: ['Lana merino', 'Acabado acanalado', 'Botones de madera'],
+        usos: ['Capas de abrigo', 'Looks formales', 'Estilo académico'],
+        precios: '28€ - 55€', ventajas: ['Cálido y ligero', 'Transpirable', 'Estilo versátil'],
+        tallas: ['XS', 'S', 'M', 'L', 'XL']
+      },
+      {
+        id: 14, titulo: 'Shorts Denim', img: 'img/shorts1.jpeg',
+        nombreCorto: 'Shorts',
+        galeria: [
+          { src: 'img/shorts1.jpeg', price: '32€', info: 'Denim clásico' },
+          { src: 'img/shorts2.jpeg', price: '40€', info: 'Corte alto cómodo' },
+          { src: 'img/shorts3.jpeg', price: '48€', info: 'Con detalles desgastados' },
+          { src: 'img/shorts4.jpeg', price: '55€', info: 'Versión premium' },
+          { src: 'img/shorts5.jpeg', price: '62€', info: 'Edición con bordados' }
+        ],
+        detalle: 'Shorts de denim azul claro con lavado desgastado y bolsillos funcionales. Su corte cómodo y tela resistente los hace ideales para días calurosos de verano, combinando con tops casuales o camisas.',
+        detalleEn: 'Light blue denim shorts with distressed wash and functional pockets. Their comfortable cut and resistant fabric make them ideal for hot summer days, combining with casual tops or shirts.',
+        materiales: ['Denim orgánico', 'Cierre cremallera', 'Bolsillos funcionales'],
+        usos: ['Verano urbano', 'Playa casual', 'Looks deportivos'],
+        precios: '32€ - 62€', ventajas: ['Cómodos y frescos', 'Duraderos', 'Fáciles de combinar'],
+        tallas: ['XS', 'S', 'M', 'L', 'XL']
+      },
+      {
+        id: 15, titulo: 'Camisa Lino', img: 'img/camisa_lino1.jpeg',
+        nombreCorto: 'Camisa Lino',
+        galeria: [
+          { src: 'img/camisa_lino1.jpeg', price: '38€', info: 'Lino natural fresco' },
+          { src: 'img/camisa_lino2.jpeg', price: '45€', info: 'Corte relajado' },
+          { src: 'img/camisa_lino3.jpeg', price: '52€', info: 'Con mangas enrollables' },
+          { src: 'img/camisa_lino4.jpeg', price: '58€', info: 'Versión entallada' },
+          { src: 'img/camisa_lino5.jpeg', price: '65€', info: 'Edición con estampado' }
+        ],
+        detalle: 'Camisa de lino natural en color crudo con mangas enrollables y botones de nácar. Su tejido transpirable y estilo bohemio la convierten en la prenda perfecta para vacaciones de verano o looks relajados.',
+        detalleEn: 'Natural linen shirt in raw color with roll-up sleeves and mother-of-pearl buttons. Its breathable fabric and bohemian style make it the perfect garment for summer vacations or relaxed looks.',
+        materiales: ['Lino 100% natural', 'Botones de corozo', 'Acabado lavado'],
+        usos: ['Verano elegante', 'Vacaciones', 'Estilo bohemio'],
+        precios: '38€ - 65€', ventajas: ['Muy transpirable', 'Arrugas naturales', 'Suave al tacto'],
+        tallas: ['XS', 'S', 'M', 'L', 'XL']
+      }
+    ];
+
+    const prendasNinos = [
+      {
+        id: 16, titulo: 'Camiseta Algodón Niño', img: 'img/camiseta_nino1.jpeg',
+        nombreCorto: 'Camiseta Niño',
+        galeria: [
+          { src: 'img/camiseta_nino1.jpeg', price: '12€', info: 'Algodón orgánico suave' },
+          { src: 'img/camiseta_nino2.jpeg', price: '15€', info: 'Con estampado divertido' },
+          { src: 'img/camiseta_nino3.jpeg', price: '18€', info: 'Tejido transpirable' },
+          { src: 'img/camiseta_nino4.jpeg', price: '20€', info: 'Versión manga larga' },
+          { src: 'img/camiseta_nino5.jpeg', price: '22€', info: 'Edición premium' }
+        ],
+        detalle: 'Camiseta de algodón orgánico blanco con estampado de dinosaurios coloridos. Suave al tacto y resistente a lavados frecuentes, perfecta para aventuras diarias y juegos al aire libre sin restricciones.',
+        detalleEn: 'White organic cotton t-shirt with colorful dinosaur print. Soft to the touch and resistant to frequent washes, perfect for daily adventures and outdoor games without restrictions.',
+        materiales: ['Algodón orgánico 100%', 'Tejido suave', 'Sin tintes tóxicos'],
+        usos: ['Escuela diaria', 'Juegos al aire libre', 'Actividades recreativas'],
+        precios: '12€ - 22€', ventajas: ['Muy suave', 'Transpirable', 'Resistente a lavados'],
+        tallas: ['2-3 años', '4-5 años', '6-7 años', '8-9 años', '10-11 años', '12-13 años']
+      },
+      {
+        id: 17, titulo: 'Pantalón Chándal Niño', img: 'img/pantalon_nino1.jpeg',
+        nombreCorto: 'Pantalón Niño',
+        galeria: [
+          { src: 'img/pantalon_nino1.jpeg', price: '18€', info: 'Chándal cómodo' },
+          { src: 'img/pantalon_nino2.jpeg', price: '22€', info: 'Con bolsillos laterales' },
+          { src: 'img/pantalon_nino3.jpeg', price: '25€', info: 'Tejido elástico' },
+          { src: 'img/pantalon_nino4.jpeg', price: '28€', info: 'Versión térmica' },
+          { src: 'img/pantalon_nino5.jpeg', price: '30€', info: 'Edición deportiva' }
+        ],
+        detalle: 'Pantalón de chándal azul con rayas laterales reflectantes y bolsillo frontal. Tejido elástico que permite libertad de movimiento total, ideal para clases de educación física o tardes de juego activo.',
+        detalleEn: 'Blue tracksuit pant with reflective side stripes and front pocket. Elastic fabric that allows total freedom of movement, ideal for physical education classes or active play afternoons.',
+        materiales: ['Mezcla algodón-poliéster', 'Cintura elástica', 'Tejido resistente'],
+        usos: ['Educación física', 'Juegos diarios', 'Actividades deportivas'],
+        precios: '18€ - 30€', ventajas: ['Cómodo movimiento', 'Fácil cuidado', 'Duradero'],
+        tallas: ['2-3 años', '4-5 años', '6-7 años', '8-9 años', '10-11 años', '12-13 años']
+      },
+      {
+        id: 18, titulo: 'Sudadera Niño', img: 'img/sudadera_nino1.jpeg',
+        nombreCorto: 'Sudadera Niño',
+        galeria: [
+          { src: 'img/sudadera_nino1.jpeg', price: '25€', info: 'Sudadera básica' },
+          { src: 'img/sudadera_nino2.jpeg', price: '28€', info: 'Con capucha' },
+          { src: 'img/sudadera_nino3.jpeg', price: '32€', info: 'Tejido grueso cálido' },
+          { src: 'img/sudadera_nino4.jpeg', price: '35€', info: 'Con estampado' },
+          { src: 'img/sudadera_nino5.jpeg', price: '38€', info: 'Edición premium' }
+        ],
+        detalle: 'Sudadera rosa con capucha orejas y bolsillo canguro con estampado de unicornios. Forro polar interno que mantiene el calor en días fríos, perfecta para meriendas escolares o paseos invernales.',
+        detalleEn: 'Pink hoodie with ear hood and kangaroo pocket with unicorn print. Internal polar lining that keeps warm on cold days, perfect for school snacks or winter walks.',
+        materiales: ['Algodón con poliéster', 'Forro polar interno', 'Cremallera frontal'],
+        usos: ['Días fríos', 'Actividades escolares', 'Tiempo libre'],
+        precios: '25€ - 38€', ventajas: ['Muy abrigada', 'Suave interior', 'Fácil de lavar'],
+        tallas: ['2-3 años', '4-5 años', '6-7 años', '8-9 años', '10-11 años', '12-13 años']
+      },
+      {
+        id: 20, titulo: 'Zapatillas Niño', img: 'img/zapatillas_nino1.jpeg',
+        nombreCorto: 'Zapatillas Niño',
+        galeria: [
+          { src: 'img/zapatillas_nino1.jpeg', price: '22€', info: 'Zapatillas deportivas' },
+          { src: 'img/zapatillas_nino2.jpeg', price: '26€', info: 'Con velcro fácil' },
+          { src: 'img/zapatillas_nino3.jpeg', price: '30€', info: 'Suela antideslizante' },
+          { src: 'img/zapatillas_nino4.jpeg', price: '34€', info: 'Versión impermeable' },
+          { src: 'img/zapatillas_nino5.jpeg', price: '38€', info: 'Edición premium' }
+        ],
+        detalle: 'Zapatillas deportivas verdes con velcro fácil y plantilla acolchada. Suela antideslizante que garantiza seguridad en juegos activos, perfectas para el crecimiento natural de los pies infantiles.',
+        detalleEn: 'Green sneakers with easy velcro and padded insole. Non-slip sole that guarantees safety in active games, perfect for the natural growth of children\'s feet.',
+        materiales: ['Cuero sintético', 'Suela de goma', 'Plantilla acolchada'],
+        usos: ['Deporte escolar', 'Juegos al aire libre', 'Uso diario'],
+        precios: '22€ - 38€', ventajas: ['Cómodas todo el día', 'Resistentes', 'Fáciles de poner'],
+        tallas: ['24-25', '26-27', '28-29', '30-31', '32-33', '34-35', '36-37']
+      },
+      {
+        id: 21, titulo: 'Chaqueta Niño', img: 'img/chaqueta_nino1.jpeg',
+        nombreCorto: 'Chaqueta Niño',
+        galeria: [
+          { src: 'img/chaqueta_nino1.jpeg', price: '28€', info: 'Chaqueta básica' },
+          { src: 'img/chaqueta_nino2.jpeg', price: '32€', info: 'Con bolsillos laterales' },
+          { src: 'img/chaqueta_nino3.jpeg', price: '36€', info: 'Aislante térmico' },
+          { src: 'img/chaqueta_nino4.jpeg', price: '40€', info: 'Con cremallera doble' },
+          { src: 'img/chaqueta_nino5.jpeg', price: '45€', info: 'Edición especial' }
+        ],
+        detalle: 'Chaqueta vaquera azul marino para niño con bolsillos funcionales y cintura ajustable. Resistente y versátil, perfecta para combinar con diferentes outfits durante todas las estaciones.',
+        detalleEn: 'Navy blue denim jacket for boys with functional pockets and adjustable waist. Resistant and versatile, perfect for combining with different outfits in all seasons.',
+        materiales: ['Denim 100% algodón', 'Botones reforzados', 'Cintura ajustable'],
+        usos: ['Entretiempo', 'Salidas casuales', 'Uso diario'],
+        precios: '28€ - 45€', ventajas: ['Resistente', 'Cómoda', 'De larga duración'],
+        tallas: ['2-3 años', '4-5 años', '6-7 años', '8-9 años', '10-11 años', '12-13 años']
+      },
+      {
+        id: 22, titulo: 'Shorts Niño', img: 'img/shorts_nino1.jpeg',
+        nombreCorto: 'Shorts Niño',
+        galeria: [
+          { src: 'img/shorts_nino1.jpeg', price: '15€', info: 'Shorts básicos' },
+          { src: 'img/shorts_nino2.jpeg', price: '18€', info: 'Con estampado' },
+          { src: 'img/shorts_nino3.jpeg', price: '21€', info: 'Tejido resistente' },
+          { src: 'img/shorts_nino4.jpeg', price: '24€', info: 'Con bolsillos profundos' },
+          { src: 'img/shorts_nino5.jpeg', price: '27€', info: 'Versión deportiva' }
+        ],
+        detalle: 'Shorts de algodón para niño en color beige con cintura elástica y bolsillos laterales. Ideales para el verano y actividades al aire libre, mantienen al niño cómodo y fresco.',
+        detalleEn: 'Cotton shorts for boys in beige with elastic waist and side pockets. Ideal for summer and outdoor activities, keeping the child comfortable and cool.',
+        materiales: ['Algodón 100%', 'Cintura elástica', 'Bolsillos laterales'],
+        usos: ['Verano', 'Actividades al aire libre', 'Juegos en casa'],
+        precios: '15€ - 27€', ventajas: ['Frescos', 'Cómodos', 'Fácil lavado'],
+        tallas: ['2-3 años', '4-5 años', '6-7 años', '8-9 años', '10-11 años', '12-13 años']
+      }
+    ];
+
+    const prendasNinas = [
+      {
+        id: 23, titulo: 'Vestido Niña', img: 'img/vestido_nina1.jpeg',
+        nombreCorto: 'Vestido Niña',
+        galeria: [
+          { src: 'img/vestido_nina1.jpeg', price: '20€', info: 'Vestido floreado' },
+          { src: 'img/vestido_nina2.jpeg', price: '24€', info: 'Corte princesa' },
+          { src: 'img/vestido_nina3.jpeg', price: '28€', info: 'Tejido ligero' },
+          { src: 'img/vestido_nina4.jpeg', price: '32€', info: 'Con volantes' },
+          { src: 'img/vestido_nina5.jpeg', price: '35€', info: 'Edición especial' }
+        ],
+        detalle: 'Vestido de princesa lila con falda de tul y corpiño bordado con perlas. Diseño encantador que combina comodidad con magia, ideal para fiestas de cumpleaños o eventos especiales infantiles.',
+        detalleEn: 'Lilac princess dress with tulle skirt and bodice embroidered with pearls. Charming design that combines comfort with magic, ideal for birthday parties or special children\'s events.',
+        materiales: ['Algodón suave', 'Encaje delicado', 'Tejido transpirable'],
+        usos: ['Fiestas infantiles', 'Escuela elegante', 'Eventos familiares'],
+        precios: '20€ - 35€', ventajas: ['Cómodo y bonito', 'Fácil movimiento', 'Duradero'],
+        tallas: ['2-3 años', '4-5 años', '6-7 años', '8-9 años', '10-11 años', '12-13 años']
+      },
+      {
+        id: 24, titulo: 'Falda Plisada Niña', img: 'img/falda_nina1.jpeg',
+        nombreCorto: 'Falda Niña',
+        galeria: [
+          { src: 'img/falda_nina1.jpeg', price: '18€', info: 'Falda básica plisada' },
+          { src: 'img/falda_nina2.jpeg', price: '22€', info: 'Con botones frontales' },
+          { src: 'img/falda_nina3.jpeg', price: '25€', info: 'Tejido resistente' },
+          { src: 'img/falda_nina4.jpeg', price: '28€', info: 'Con bolsillos ocultos' },
+          { src: 'img/falda_nina5.jpeg', price: '32€', info: 'Versión premium' }
+        ],
+        detalle: 'Falda plisada rosa para niña con cintura elástica ajustable. Perfecta para uniforme escolar o looks casuales elegantes, combina estilo con comodidad.',
+        detalleEn: 'Pink pleated skirt for girls with adjustable elastic waist. Perfect for school uniform or elegant casual looks, combines style with comfort.',
+        materiales: ['Algodón 70% poliéster 30%', 'Cintura elástica', 'Plisados permanentes'],
+        usos: ['Uniforme escolar', 'Looks casuals elegantes', 'Eventos infantiles'],
+        precios: '18€ - 32€', ventajas: ['Cómoda', 'Elegante', 'Fácil cuidado'],
+        tallas: ['2-3 años', '4-5 años', '6-7 años', '8-9 años', '10-11 años', '12-13 años']
+      },
+      {
+        id: 25, titulo: 'Leggings Niña', img: 'img/leggings_nina1.jpeg',
+        nombreCorto: 'Leggings Niña',
+        galeria: [
+          { src: 'img/leggings_nina1.jpeg', price: '14€', info: 'Leggings básicos' },
+          { src: 'img/leggings_nina2.jpeg', price: '17€', info: 'Con estampado colorido' },
+          { src: 'img/leggings_nina3.jpeg', price: '20€', info: 'Textura relieve' },
+          { src: 'img/leggings_nina4.jpeg', price: '23€', info: 'Con bolsillo pequeño' },
+          { src: 'img/leggings_nina5.jpeg', price: '26€', info: 'Edición deportiva' }
+        ],
+        detalle: 'Leggings deportivos para niña en color negro con cintura elástica alta. Tejido stretch que se adapta al movimiento, perfecto para deporte, escuela o uso diario.',
+        detalleEn: 'Black athletic leggings for girls with high elastic waist. Stretch fabric that adapts to movement, perfect for sports, school or daily wear.',
+        materiales: ['Poliéster 88% elastano 12%', 'Cintura elástica alta', 'Tejido transpirable'],
+        usos: ['Deporte', 'Uso escolar', 'Ropa diaria'],
+        precios: '14€ - 26€', ventajas: ['Muy elásticos', 'Cómodos', 'Transpirables'],
+        tallas: ['2-3 años', '4-5 años', '6-7 años', '8-9 años', '10-11 años', '12-13 años']
+      },
+      {
+        id: 26, titulo: 'Top Estampado Niña', img: 'img/top_nina1.jpeg',
+        nombreCorto: 'Top Niña',
+        galeria: [
+          { src: 'img/top_nina1.jpeg', price: '13€', info: 'Top básico' },
+          { src: 'img/top_nina2.jpeg', price: '16€', info: 'Con unicornio' },
+          { src: 'img/top_nina3.jpeg', price: '19€', info: 'Tejido suave' },
+          { src: 'img/top_nina4.jpeg', price: '22€', info: 'Con apliques' },
+          { src: 'img/top_nina5.jpeg', price: '25€', info: 'Edición limitada' }
+        ],
+        detalle: 'Top estampado para niña en algodón orgánico con diseño de mariposas. Ideal para combinar con faldas o pantalones, perfecto para primavera y verano.',
+        detalleEn: 'Printed top for girls in organic cotton with butterfly design. Ideal for pairing with skirts or pants, perfect for spring and summer.',
+        materiales: ['Algodón orgánico 100%', 'Estampado duradero', 'Cuello redondo'],
+        usos: ['Primavera y verano', 'Looks casuales', 'Ropa de escuela'],
+        precios: '13€ - 25€', ventajas: ['Suave', 'Transpirable', 'Bonito estampado'],
+        tallas: ['2-3 años', '4-5 años', '6-7 años', '8-9 años', '10-11 años', '12-13 años']
+      },
+      {
+        id: 27, titulo: 'Chaqueta Niña', img: 'img/chaqueta_nina1.jpeg',
+        nombreCorto: 'Chaqueta Niña',
+        galeria: [
+          { src: 'img/chaqueta_nina1.jpeg', price: '30€', info: 'Chaqueta básica' },
+          { src: 'img/chaqueta_nina2.jpeg', price: '34€', info: 'Con capucha' },
+          { src: 'img/chaqueta_nina3.jpeg', price: '38€', info: 'Aislante térmico' },
+          { src: 'img/chaqueta_nina4.jpeg', price: '42€', info: 'Con forro polar' },
+          { src: 'img/chaqueta_nina5.jpeg', price: '46€', info: 'Versión premium' }
+        ],
+        detalle: 'Chaqueta rosa para niña con capucha y bolsillos laterales. Aislante térmico perfecto para entretiempo, combina estilo y funcionalidad.',
+        detalleEn: 'Pink jacket for girls with hood and side pockets. Thermal insulation perfect for transition seasons, combines style and functionality.',
+        materiales: ['Poliéster aislante', 'Capucha ajustable', 'Bolsillos laterales'],
+        usos: ['Entretiempo', 'Salidas casuales', 'Uso diario'],
+        precios: '30€ - 46€', ventajas: ['Abrigada', 'Cómoda', 'Resistente'],
+        tallas: ['2-3 años', '4-5 años', '6-7 años', '8-9 años', '10-11 años', '12-13 años']
+      },
+      {
+        id: 28, titulo: 'Zapatillas Niña', img: 'img/zapatillas_nina1.jpeg',
+        nombreCorto: 'Zapatillas Niña',
+        galeria: [
+          { src: 'img/zapatillas_nina1.jpeg', price: '24€', info: 'Zapatillas deportivas' },
+          { src: 'img/zapatillas_nina2.jpeg', price: '28€', info: 'Con velcro fácil' },
+          { src: 'img/zapatillas_nina3.jpeg', price: '32€', info: 'Suela antideslizante' },
+          { src: 'img/zapatillas_nina4.jpeg', price: '36€', info: 'Versión impermeable' },
+          { src: 'img/zapatillas_nina5.jpeg', price: '40€', info: 'Edición premium' }
+        ],
+        detalle: 'Zapatillas deportivas rosas para niña con velcro fácil y plantilla acolchada. Suela antideslizante que garantiza seguridad en juegos activos, perfectas para el crecimiento natural de los pies infantiles.',
+        detalleEn: 'Pink sneakers for girls with easy velcro and padded insole. Non-slip sole that guarantees safety in active games, perfect for the natural growth of children\'s feet.',
+        materiales: ['Cuero sintético', 'Suela de goma', 'Plantilla acolchada'],
+        usos: ['Deporte escolar', 'Juegos al aire libre', 'Uso diario'],
+        precios: '24€ - 40€', ventajas: ['Cómodas todo el día', 'Resistentes', 'Fáciles de poner'],
+        tallas: ['24-25', '26-27', '28-29', '30-31', '32-33', '34-35', '36-37']
+      }
+    ];
+
+    /* Variables DOM - serán inicializadas en DOMContentLoaded */
+    let galeriaDiv, detalleDiv, originalDiv, redesDiv, sostenibilidadDiv, nosotrosDiv, carritoDiv, carritoTbody, juegoDiv, textoDiv, starBg;
+    
+    /* Inicialización después de que el DOM esté cargado */
+    document.addEventListener('DOMContentLoaded', function() {
+      galeriaDiv = document.getElementById('galeria');
+      detalleDiv = document.getElementById('detalle');
+      originalDiv = document.getElementById('content-original');
+      redesDiv = document.getElementById('seccion-redes');
+      sostenibilidadDiv = document.getElementById('seccion-sostenibilidad');
+      nosotrosDiv = document.getElementById('seccion-nosotros');
+      carritoDiv = document.getElementById('seccion-carrito');
+      carritoTbody = document.getElementById('items-carrito');
+      juegoDiv = document.getElementById('seccion-juego');
+      textoDiv = document.getElementById('texto-cambiante');
+      starBg = document.getElementById('star-bg');
+      
+      if (carritoDiv) {
+        carritoDiv.addEventListener('click', function(event) {
+          // Buscar botones con data-action
+          let btn = event.target.closest('button[data-action]');
+          
+          // Si no es un botón directo, buscamos el padre más cercano
+          if (!btn && event.target.tagName === 'BUTTON') {
+            btn = event.target;
+          }
+          
+          if (!btn) return;
+          
+          const action = btn.getAttribute('data-action');
+          const indexStr = btn.getAttribute('data-index');
+          
+          if (!action || indexStr === null) return;
+          
+          const index = parseInt(indexStr, 10);
+          
+          if (action === 'decrease') {
+            modificarCantidad(index, -1);
+          } else if (action === 'increase') {
+            modificarCantidad(index, 1);
+          }
+        });
+      }
+      
+      // Botones NAV
+      document.getElementById('btn-hombre').onclick = () => mostrarGaleria(prendasHombre, 'COL. HOMBRE');
+      document.getElementById('btn-mujer').onclick = () => mostrarGaleria(prendasMujer, 'COL. MUJER');
+      document.getElementById('btn-ninos').onclick = () => mostrarGaleria(prendasNinos, 'COL. NIÑOS');
+      document.getElementById('btn-ninas').onclick = () => mostrarGaleria(prendasNinas, 'COL. NIÑAS');
+      document.getElementById('btn-nosotros').onclick = () => { limpiarSecciones(); nosotrosDiv.classList.remove('hide'); textoDiv.textContent = languageText[currentLang].navNosotros || languageText.es.navNosotros; };
+      document.getElementById('btn-sostenibilidad').onclick = () => { limpiarSecciones(); sostenibilidadDiv.classList.remove('hide'); textoDiv.textContent = languageText[currentLang].navSostenibilidad || languageText.es.navSostenibilidad; };
+      document.getElementById('btn-redes').onclick = () => { limpiarSecciones(); redesDiv.classList.remove('hide'); textoDiv.textContent = languageText[currentLang].navRedes || languageText.es.navRedes; };
+      document.getElementById('btn-juego').onclick = () => { limpiarSecciones(); if (juegoDiv) juegoDiv.classList.remove('hide'); textoDiv.textContent = languageText[currentLang].navJuego || languageText.es.navJuego; };
+      document.getElementById('logo').onclick = () => { limpiarSecciones(); originalDiv.classList.remove('hide'); starBg.classList.remove('hide'); textoDiv.textContent = ''; };
+      document.querySelector('.fa-shopping-cart').parentElement.onclick = (e) => { e.stopPropagation(); mostrarCarrito(); };
+      
+      languageSelect = document.getElementById('language-select');
+      currencySelect = document.getElementById('currency-select');
+      
+      if (languageSelect) languageSelect.addEventListener('change', updateLanguage);
+      if (currencySelect) currencySelect.addEventListener('change', updateCurrency);
+      
+      restoreSettings();
+      
+      /* Handlers para los enlaces de navegación del footer */
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = link.getAttribute('href');
+          
+          if (target === '#welcome-section') {
+            limpiarSecciones();
+            originalDiv.classList.remove('hide');
+            starBg.classList.remove('hide');
+            textoDiv.textContent = '';
+            document.getElementById('welcome-section').scrollIntoView({ behavior: 'smooth' });
+          } else if (target === '#seccion-nosotros') {
+            limpiarSecciones();
+            nosotrosDiv.classList.remove('hide');
+            textoDiv.textContent = languageText[currentLang].navNosotros || languageText.es.navNosotros;
+            document.getElementById('seccion-nosotros').scrollIntoView({ behavior: 'smooth' });
+          } else if (target === '#seccion-sostenibilidad') {
+            limpiarSecciones();
+            sostenibilidadDiv.classList.remove('hide');
+            textoDiv.textContent = languageText[currentLang].navSostenibilidad || languageText.es.navSostenibilidad;
+            document.getElementById('seccion-sostenibilidad').scrollIntoView({ behavior: 'smooth' });
+          } else if (target === '#seccion-redes') {
+            limpiarSecciones();
+            redesDiv.classList.remove('hide');
+            textoDiv.textContent = languageText[currentLang].navRedes || languageText.es.navRedes;
+            document.getElementById('seccion-redes').scrollIntoView({ behavior: 'smooth' });
+          } else if (target === '#seccion-juego') {
+            limpiarSecciones();
+            if (juegoDiv) juegoDiv.classList.remove('hide');
+            textoDiv.textContent = languageText[currentLang].navJuego || languageText.es.navJuego;
+            document.getElementById('seccion-juego').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else if (target === '#seccion-carrito') {
+            limpiarSecciones();
+            if (carritoDiv) carritoDiv.classList.remove('hide');
+            textoDiv.textContent = currentLang === 'en' ? 'MY CART' : 'MI CARRITO';
+            document.getElementById('seccion-carrito').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+      
+      // Actualizar badge del carrito al cargar la página
+      actualizarBadgeCarrito();
+    });
+
+    function limpiarSecciones() {
+      [originalDiv, galeriaDiv, detalleDiv, redesDiv, sostenibilidadDiv, nosotrosDiv, carritoDiv, juegoDiv].forEach(el => el.classList.add('hide'));
+      starBg.classList.add('hide');
+    }
+
+    function volverAlInicio() {
+      limpiarSecciones();
+      originalDiv.classList.remove('hide');
+      starBg.classList.remove('hide');
+      textoDiv.textContent = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function mostrarGaleria(lista, frase) {
+      limpiarSecciones();
+      galeriaDiv.classList.remove('hide');
+      textoDiv.textContent = frase;
+      galeriaDiv.innerHTML = '';
+      lista.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `<img src="${p.img}"><div class="titulo">${p.titulo}</div>`;
+        div.onclick = () => mostrarDetalle(p);
+        galeriaDiv.appendChild(div);
+      });
+    }
+
+    function mostrarPrecio(precio, info, imgSrc) {
+        const cont = document.getElementById('precio-detalle');
+        let nombreImagen = '';
+        if (imgSrc) {
+          const prod = findProductByImage(imgSrc);
+          if (prod) {
+            // intentar extraer nombre único de la propia galería si exista
+            const gal = Array.isArray(prod.galeria) ? prod.galeria : [];
+            const found = gal.find((f) => f.src === imgSrc);
+            if (found && found.nombre) nombreImagen = found.nombre;
+            else if (found) nombreImagen = (prod.titulo || '').split(' ')[0] + ' ' + (gal.indexOf(found) + 1);
+            else nombreImagen = (prod.titulo || 'Producto');
+          }
+        }
+        const precioFormateado = precio ? formatDisplayPrice(precio) : '';
+        if (cont) cont.innerHTML = `<div class="precio-detalle">PRECIO: ${precioFormateado}<div class="precio-info">${info}</div>${nombreImagen ? `<div class="nombre-imagen">${nombreImagen}</div>` : ''}</div>`;
+    }
+
+    function mostrarDetalle(p) {
+      limpiarSecciones();
+      detalleDiv.classList.remove('hide');
+      textoDiv.textContent = '';
+      const fotosHTML = p.galeria.slice(0,5).map(foto => `<div class="thumb-wrapper" onclick="document.getElementById('img-main').src='${foto.src}'; mostrarPrecio('${foto.price}','${foto.info}','${foto.src}'); window._precioActual='${foto.price}'; window._infoActual='${foto.info}'; window._imgActual='${foto.src}'"><img src="${foto.src}"></div>`).join('');
+      const inicial = p.galeria[0] || { src: p.img, price: '', info: '' };
+      
+      window._productoActual = p;
+      window._precioActual = inicial.price;
+      window._infoActual = inicial.info;
+      window._imgActual = inicial.src;
+      const labels = languageText[currentLang] || languageText.es;
+      const titulo = currentLang === 'en' ? (p.tituloEn || p.titulo) : p.titulo;
+      const detalleText = currentLang === 'en' ? (p.detalleEn || p.detalle) : p.detalle;
+      const tallasHtml = p.tallas ? p.tallas.map(t => `<li>${t}</li>`).join('') : (currentLang === 'en' ? '<li>One size</li>' : '<li>Talla única</li>');
+
+      detalleDiv.innerHTML = `
+        <div class="detalle-container">
+            <div class="thumbnails">${fotosHTML}</div>
+            <div class="info-producto">
+                <h2>${titulo}</h2>
+                <p>${detalleText}</p>
+                <h3>${labels.productDetailsMaterials}</h3>
+                <ul>${p.materiales.map(m => `<li>${m}</li>`).join('')}</ul>
+                <h3>${labels.productDetailsUses}</h3>
+                <ul>${p.usos.map(u => `<li>${u}</li>`).join('')}</ul>
+                <h3>${labels.productDetailsAdvantages}</h3>
+                <ul>${p.ventajas.map(v => `<li>${v}</li>`).join('')}</ul>
+                <div class="tallas-selector">
+                  <h3>${labels.productDetailsSizes}</h3>
+                  <div class="tallas-buttons">
+                    ${p.tallas ? p.tallas.map(t => `<button class="talla-btn" onclick="seleccionarTalla('${t}')">${t}</button>`).join('') : '<button class="talla-btn selected" onclick="seleccionarTalla(\'Única\')" style="min-width: 100%;">Talla única</button>'}
+                  </div>
+                </div>
+                <div class="precio-box">${labels.productDetailsPriceRange} ${p.precios}</div>
+                <div class="btn-comprar" onclick="agregarAlCarrito()">${labels.productDetailsBuyNow}</div>
+            </div>
+            <div>
+              <div class="detalle-img-principal"><img src="${inicial.src}" id="img-main"></div>
+              <div id="precio-detalle"></div>
+            </div>
+        </div>`;
+      // mostrar precio inicial
+      mostrarPrecio(inicial.price || '', inicial.info || '');
+      
+      // Seleccionar la primera talla por defecto
+      setTimeout(() => {
+        const primerBotonTalla = document.querySelector('.talla-btn');
+        if (primerBotonTalla && !primerBotonTalla.classList.contains('selected')) {
+          primerBotonTalla.click();
+        }
+      }, 0);
+    }
+
+    function seleccionarTalla(talla) {
+      // Remover selección anterior
+      document.querySelectorAll('.talla-btn').forEach(btn => btn.classList.remove('selected'));
+      // Agregar selección al botón clickeado
+      event.target.classList.add('selected');
+      // Guardar talla seleccionada
+      window._tallaSeleccionada = talla;
+    }
+
+    function agregarAlCarrito() {
+      const p = window._productoActual;
+      const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      const precioBase = parseFloat(window._precioActual.toString().replace(/[^0-9.,]/g, '').replace(',', '.')) || 0;
+      
+      // Obtener talla seleccionada
+      const tallaBtnSeleccionado = document.querySelector('.talla-btn.selected');
+      const talla = window._tallaSeleccionada || (tallaBtnSeleccionado ? tallaBtnSeleccionado.textContent : 'S/T');
+      
+      const item = {
+        id: p.id,
+        titulo: p.titulo,
+        img: window._imgActual || p.img,
+        price: `${precioBase}`,
+        basePrice: `${precioBase}`,
+        info: window._infoActual,
+        talla: talla,
+        cantidad: 1
+      };
+      
+      // Buscar si existe el mismo producto con la misma talla
+      const existe = carrito.find(x => x.id === item.id && (x.basePrice || x.price) === item.basePrice && x.talla === item.talla);
+      if (existe) {
+        existe.cantidad += 1;
+      } else {
+        carrito.push(item);
+      }
+      
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+      const texts = languageText[currentLang] || languageText.es;
+      alert(currentLang === 'en' ? 'Product added to cart!' : 'Producto añadido al carrito!');
+      actualizarBadgeCarrito();
+      mostrarCarrito();
+    }
+
+  function mostrarCarrito() {
+    limpiarSecciones();
+    carritoDiv.classList.remove('hide');
+    textoDiv.textContent = '';
+    
+    const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    const tbody = document.getElementById('items-carrito');
+    const carritoVacio = document.getElementById('carrito-vacio');
+    const tabla = document.getElementById('tabla-carrito');
+    const resumen = document.querySelector('.carrito-resumen');
+    
+    if (carrito.length === 0) {
+        if (tabla) tabla.style.display = 'none';
+        if (carritoVacio) carritoVacio.style.display = 'block';
+        if (resumen) resumen.style.display = 'none';
+        return;
+    }
+    
+    if (tabla) tabla.style.display = 'table';
+    if (carritoVacio) carritoVacio.style.display = 'none';
+    if (resumen) resumen.style.display = 'block';
+    
+    tbody.innerHTML = '';
+    
+    const currency = getSelectedCurrency();
+    const symbol = getCurrencySymbol(currency);
+
+    carrito.forEach((item, index) => {
+        const row = document.createElement('tr');
+        const numPrice = parseFloat((item.basePrice || item.price).toString().replace(/[^0-9.,]/g, '').replace(',', '.')) || 0;
+        const convertedPrice = convertPriceValue(numPrice, currency);
+        const subtotal = convertedPrice * item.cantidad;
+        
+        row.innerHTML = `
+            <td>
+                <div class="producto-info">
+                    <img src="${item.img}" alt="${item.titulo}" class="producto-img">
+                    <div>
+                        <div class="producto-nombre" style="font-weight:900;">${item.titulo}</div>
+                        <small>${item.info || ''}</small>
+                        ${item.talla ? `<div style="font-weight:700; color:#5b7a3a; margin-top:8px; font-size:0.9rem; background:#f0f5e9; padding:5px 10px; border-radius:4px; display:inline-block;">📏 Talla: ${item.talla}</div>` : ''}
+                    </div>
+                </div>
+            </td>
+            <td>${convertedPrice.toFixed(2)} ${symbol}</td>
+            <td>
+                <div class="cant-control" style="display:flex; gap:8px; align-items:center;">
+                    <button type="button" data-action="decrease" data-index="${index}" style="padding:8px 12px; background:#5b7a3a; color:white; border:none; border-radius:4px; cursor:pointer; font-weight:700; font-size:1rem; min-width:40px; transition:all 0.2s;">−</button>
+                    <span style="min-width:40px; text-align:center; font-weight:700;">${item.cantidad}</span>
+                    <button type="button" data-action="increase" data-index="${index}" style="padding:8px 12px; background:#5b7a3a; color:white; border:none; border-radius:4px; cursor:pointer; font-weight:700; font-size:1rem; min-width:40px; transition:all 0.2s;">+</button>
+                </div>
+            </td>
+            <td>${subtotal.toFixed(2)} ${symbol}</td>
+            <td><button class="btn-eliminar" onclick="eliminarDelCarrito(${index})">${currentLang === 'en' ? 'Remove' : 'Eliminar'}</button></td>
+        `;
+        tbody.appendChild(row);
+    });
+    
+    actualizarResumenCarrito(carrito);
+}
+
+function modificarCantidad(index, cambio) {
+    let c = JSON.parse(localStorage.getItem('carrito')) || [];
+    if (!c[index]) return;
+    c[index].cantidad = Math.max(1, (parseInt(c[index].cantidad, 10) || 1) + cambio);
+    localStorage.setItem('carrito', JSON.stringify(c));
+    mostrarCarrito();
+    actualizarBadgeCarrito();
+}
+
+function eliminarDelCarrito(index) {
+    let c = JSON.parse(localStorage.getItem('carrito')) || [];
+    if (index < 0 || index >= c.length) return;
+    c.splice(index, 1);
+    localStorage.setItem('carrito', JSON.stringify(c));
+    mostrarCarrito();
+    actualizarBadgeCarrito();
+}
+
+function actualizarResumenCarrito(c) {
+    const currency = getSelectedCurrency();
+    const symbol = getCurrencySymbol(currency);
+    const s = c.reduce((sum, item) => {
+        const itemPrice = parseFloat((item.basePrice || item.price).toString().replace(/[^0-9.,]/g, '').replace(',', '.')) || 0;
+        return sum + convertPriceValue(itemPrice, currency) * item.cantidad;
+    }, 0);
+    const e = s > 0 ? convertPriceValue(5, currency) : 0;
+    const i = Math.round(s * 0.21);
+    const t = s + e + i;
+    
+    document.getElementById('subtotal').textContent = s.toFixed(2) + ' ' + symbol;
+    document.getElementById('envio').textContent = e.toFixed(2) + ' ' + symbol;
+    document.getElementById('impuestos').textContent = i.toFixed(2) + ' ' + symbol;
+    document.getElementById('total').textContent = t.toFixed(2) + ' ' + symbol;
+}
+
+function abrirPasarelaPago() {
+    const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    if (carrito.length === 0) {
+        alert(currentLang === 'en' ? 'The cart is empty.' : 'El carrito está vacío.');
+        return;
+    }
+    
+    // Mostrar modal con resumen de carrito incluyendo talla
+    const modalPago = document.getElementById('modal-pago');
+    if (modalPago) {
+        const modalDiv = modalPago.querySelector('div div');
+        
+        // Remover resumen anterior si existe
+        const resumenAnterior = modalDiv.querySelector('.resumen-items-modal');
+        if (resumenAnterior) {
+            resumenAnterior.remove();
+        }
+        
+        // Crear nuevo resumen
+        let resumenHTML = '<div class="resumen-items-modal" style="max-height:350px; overflow-y:auto; margin-bottom:20px; border:1px solid #ddd; border-radius:8px; padding:15px; background:#f9f8f3;">';
+        
+        carrito.forEach((item) => {
+            resumenHTML += `
+                <div style="background:white; padding:10px; border-radius:6px; margin-bottom:8px; border-left:4px solid #5b7a3a;">
+                    <div style="font-weight:900; font-size:0.95rem;">${item.titulo}</div>
+                    <small style="color:#666;">Cantidad: <strong>${item.cantidad}</strong> | Precio: <strong>${item.price}</strong></small>
+                    ${item.talla ? `<div style="color:#5b7a3a; font-weight:700; margin-top:5px; font-size:0.85rem;">📏 Talla: <strong>${item.talla}</strong></div>` : ''}
+                </div>
+            `;
+        });
+        
+        resumenHTML += '</div>';
+        
+        // Insertar resumen después del titulo
+        const titulo = modalDiv.querySelector('#modal-title');
+        if (titulo) {
+            titulo.insertAdjacentHTML('afterend', resumenHTML);
+        }
+        
+        modalPago.classList.remove('hide');
+    }
+}
+
+function procesarPago(metodo) {
+    showSuccess(currentLang === 'en' ? `Processing payment via ${metodo}...` : `Procesando pago con ${metodo}...`);
+    setTimeout(() => {
+        window.location.href = 'pago.html';
+    }, 1500);
+}
+
+function cerrarPasarelaPago() {
+    const modalPago = document.getElementById('modal-pago');
+    if (modalPago) {
+        // Limpiar resumen dinámico
+        const resumenAnterior = modalPago.querySelector('.resumen-items-modal');
+        if (resumenAnterior) {
+            resumenAnterior.remove();
+        }
+        modalPago.classList.add('hide');
+    }
+}
+
+// Asegúrate de que esta función exista para que el número del carrito se actualice
+function actualizarBadgeCarrito() {
+    const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    const badge = document.getElementById('carrito-badge');
+    
+    if (!badge) return;
+    
+    const totalItems = carrito.reduce((sum, item) => sum + (parseInt(item.cantidad) || 0), 0);
+    
+    if (totalItems > 0) {
+        badge.textContent = totalItems;
+        badge.style.display = 'flex';
+    } else {
+        badge.style.display = 'none';
+    }
+}
+
+    function findProductByImage(src) {
+      const lists = [prendasHombre, prendasMujer, prendasNinos, prendasNinas];
+      for (const list of lists) {
+        for (const p of list) {
+          if (p.img === src) return p;
+          if (Array.isArray(p.galeria) && p.galeria.some(f => f.src === src)) return p;
+        }
+      }
+      return null;
+    }
+
+    /* BÚSQUEDA */
+    const searchInput = document.querySelector('.search-bar input');
+   
+    // Función para calcular similitud entre palabras (distancia de Levenshtein simplificada)
+    function calcularSimilitud(str1, str2) {
+      const len1 = str1.length;
+      const len2 = str2.length;
+      if (len1 === 0) return len2;
+      if (len2 === 0) return len1;
+
+      const matrix = [];
+      for (let i = 0; i <= len2; i++) {
+        matrix[i] = [i];
+      }
+      for (let j = 0; j <= len1; j++) {
+        matrix[0][j] = j;
+      }
+
+      for (let i = 1; i <= len2; i++) {
+        for (let j = 1; j <= len1; j++) {
+          if (str2.charAt(i - 1) === str1.charAt(j - 1)) {
+            matrix[i][j] = matrix[i - 1][j - 1];
+          } else {
+            matrix[i][j] = Math.min(
+              matrix[i - 1][j - 1] + 1, // sustitución
+              matrix[i][j - 1] + 1,     // inserción
+              matrix[i - 1][j] + 1      // eliminación
+            );
+          }
+        }
+      }
+      return matrix[len2][len1];
+    }
+
+    // Función para verificar si una palabra coincide aproximadamente
+    function coincideAproximadamente(palabraBuscada, textoProducto, umbral = 0.6) {
+      const palabrasProducto = textoProducto.split(/\s+/);
+      
+      for (const palabra of palabrasProducto) {
+        if (palabra.length < 3) continue; // Ignorar palabras muy cortas
+        
+        const distancia = calcularSimilitud(palabraBuscada.toLowerCase(), palabra.toLowerCase());
+        const similitud = 1 - (distancia / Math.max(palabraBuscada.length, palabra.length));
+        
+        if (similitud >= umbral) {
+          return true;
+        }
+        
+        // También verificar si la palabra buscada está contenida en la palabra del producto
+        if (palabra.toLowerCase().includes(palabraBuscada.toLowerCase())) {
+          return true;
+        }
+      }
+      
+      return false;
+    }
+    // Función principal de búsqueda
+    function realizarBusqueda(query) {
+      // Mostrar indicador de carga
+      const sl = document.getElementById('search-list');
+      if (sl) {
+        sl.innerHTML = '<div class="search-loading">Buscando productos...</div>';
+        sl.classList.remove('hide');
+      }
+      
+      // Simular un pequeño delay para mostrar el indicador (opcional)
+      setTimeout(() => {
+        // 1. Limpiamos la búsqueda y la dividimos en palabras
+        query = (query || '').trim().toLowerCase();
+        const palabrasBusqueda = query.split(/\s+/).filter(p => p.length > 0); // Divide por espacios y filtra palabras vacías
+        
+        const sl = document.getElementById('search-list');
+        if (!sl) return;
+        
+        if (!query || palabrasBusqueda.length === 0) { 
+          sl.classList.add('hide'); 
+          sl.innerHTML = ''; 
+          return; 
+        }
+
+        // Concatenamos todos los arrays de productos
+        const all = prendasHombre.concat(prendasMujer, prendasNinos, prendasNinas);
+        
+        // Debug: verificar que todos los productos estén disponibles
+        console.log('Total de productos disponibles:', all.length);
+        console.log('Hombre:', prendasHombre.length, 'Mujer:', prendasMujer.length, 'Niños:', prendasNinos.length, 'Niñas:', prendasNinas.length);
+        console.log('Buscando:', palabrasBusqueda);
+
+        // 2. Filtramos usando búsqueda exacta Y aproximada
+        const matches = all.filter(p => {
+          // Unificamos toda la información del producto en un solo texto
+          const infoProducto = (
+            (p.titulo || '') + " " + 
+            (p.nombre || '') + " " + 
+            (p.nombreCorto || '') + " " +
+            (p.detalle || '') + " " + 
+            (p.descripcion || '') + " " +
+            (Array.isArray(p.materiales) ? p.materiales.join(' ') : (p.materiales || '')) + " " + 
+            (Array.isArray(p.usos) ? p.usos.join(' ') : (p.usos || '')) + " " + 
+            (p.categoria || '') + " " +
+            (p.tipo || '') + " " +
+            (p.color || '') + " " +
+            (p.talla || '') + " " +
+            (p.genero || '') + " " +
+            (p.galeria || []).map(f => (f.info || '') + ' ' + (f.descripcion || '')).join(' ') + " " +
+            (p.precio ? 'precio ' + p.precio : '') + " " +
+            (p.descuento ? 'descuento oferta rebaja' : '')
+          ).toLowerCase();
+
+          // Estrategia de búsqueda múltiple:
+          // 1. Búsqueda exacta (prioridad alta)
+          const exactMatch = palabrasBusqueda.every(palabra => infoProducto.includes(palabra));
+          if (exactMatch) return true;
+          
+          // 2. Búsqueda aproximada con tolerancia a faltas de ortografía
+          const fuzzyMatch = palabrasBusqueda.some(palabra => coincideAproximadamente(palabra, infoProducto));
+          if (fuzzyMatch) return true;
+          
+          // 3. Búsqueda por prefijos/sufijos (para palabras incompletas)
+          const prefixMatch = palabrasBusqueda.some(palabra => {
+            return infoProducto.split(/\s+/).some(palabraProd => 
+              palabraProd.startsWith(palabra) || palabraProd.endsWith(palabra) || 
+              palabra.startsWith(palabraProd) || palabra.endsWith(palabraProd)
+            );
+          });
+          
+          return prefixMatch;
+        });
+
+        // Función para calcular puntuación de relevancia con pesos
+        function calcularPuntuacion(producto, palabrasBusqueda) {
+          let puntuacion = 0;
+
+          palabrasBusqueda.forEach(palabra => {
+            const palabraLower = palabra.toLowerCase();
+
+            // Título - peso máximo (10 puntos)
+            if ((producto.titulo || '').toLowerCase().includes(palabraLower)) {
+              puntuacion += 10;
+            }
+
+            // Nombre y nombreCorto - peso alto (8 puntos)
+            if ((producto.nombre || '').toLowerCase().includes(palabraLower)) {
+              puntuacion += 8;
+            }
+            if ((producto.nombreCorto || '').toLowerCase().includes(palabraLower)) {
+              puntuacion += 8;
+            }
+
+            // Descripción - peso medio (5 puntos)
+            if ((producto.descripcion || '').toLowerCase().includes(palabraLower)) {
+              puntuacion += 5;
+            }
+
+            // Detalle - peso bajo (3 puntos)
+            if ((producto.detalle || '').toLowerCase().includes(palabraLower)) {
+              puntuacion += 3;
+            }
+
+            // Categoría, tipo, género - peso muy bajo (2 puntos)
+            if ((producto.categoria || '').toLowerCase().includes(palabraLower)) {
+              puntuacion += 2;
+            }
+            if ((producto.tipo || '').toLowerCase().includes(palabraLower)) {
+              puntuacion += 2;
+            }
+            if ((producto.genero || '').toLowerCase().includes(palabraLower)) {
+              puntuacion += 2;
+            }
+
+            // Materiales y usos - peso muy bajo (1 punto)
+            if (Array.isArray(producto.materiales) && producto.materiales.some(m => m.toLowerCase().includes(palabraLower))) {
+              puntuacion += 1;
+            }
+            if (Array.isArray(producto.usos) && producto.usos.some(u => u.toLowerCase().includes(palabraLower))) {
+              puntuacion += 1;
+            }
+
+            // Galería (info y descripción de imágenes) - peso muy bajo (1 punto)
+            if (Array.isArray(producto.galeria)) {
+              producto.galeria.forEach(f => {
+                if ((f.info || '').toLowerCase().includes(palabraLower) ||
+                    (f.descripcion || '').toLowerCase().includes(palabraLower)) {
+                  puntuacion += 1;
+                }
+              });
+            }
+          });
+
+          return puntuacion;
+        }
+
+        // Ordenamos los resultados por relevancia usando puntuación ponderada
+        matches.sort((a, b) => {
+          const scoreA = calcularPuntuacion(a, palabrasBusqueda);
+          const scoreB = calcularPuntuacion(b, palabrasBusqueda);
+
+          // Si las puntuaciones son iguales, ordenar por título alfabéticamente
+          if (scoreB === scoreA) {
+            const titleA = (a.titulo || a.nombre || '').toLowerCase();
+            const titleB = (b.titulo || b.nombre || '').toLowerCase();
+            return titleA.localeCompare(titleB);
+          }
+
+          return scoreB - scoreA; // Orden descendente por relevancia
+        });
+
+        console.log('Resultados de búsqueda encontrados:', matches.length);
+        console.log('Primeros resultados:', matches.slice(0, 3).map(p => p.titulo || p.nombre));
+        renderSearchList(matches);
+
+        // Quitar indicador de búsqueda del input
+        const searchInput = document.querySelector('.search-bar input');
+        if (searchInput) {
+          searchInput.style.backgroundImage = '';
+          searchInput.style.paddingRight = '';
+          // Resetear la variable global isSearching
+          if (typeof isSearching !== 'undefined') isSearching = false;
+        }
+      }, 100); // Pequeño delay para mostrar el indicador de carga
+    }
+
+    function renderSearchList(m) {
+      const sl = document.getElementById('search-list');
+      if (!sl) return;
+      sl.innerHTML = '';
+      
+      // Añadir header con botón de cerrar
+      const header = document.createElement('div');
+      header.className = 'search-header';
+      header.innerHTML = `
+        <span class="search-results-count">${m.length} resultado${m.length !== 1 ? 's' : ''} encontrado${m.length !== 1 ? 's' : ''}</span>
+        <button class="search-close-btn" title="Cerrar búsqueda">&times;</button>
+      `;
+      sl.appendChild(header);
+      
+      // Botón de cerrar funcionalidad
+      header.querySelector('.search-close-btn').addEventListener('click', () => {
+        const searchInput = document.querySelector('.search-bar input');
+        if (searchInput) searchInput.value = '';
+        sl.classList.add('hide');
+        sl.innerHTML = '';
+      });
+      
+      if (m.length === 0) {
+        const noResults = document.createElement('div');
+        noResults.className = 'prod no-results';
+        noResults.innerHTML = '<div class="title" style="text-align: center; color: #666; padding: 20px;">No se encontraron productos</div>';
+        sl.appendChild(noResults);
+        sl.classList.remove('hide');
+        return;
+      }
+      
+      // Limitar a 10 resultados para mejor rendimiento
+      const resultsToShow = m.slice(0, 10);
+      
+      resultsToShow.forEach(p => {
+        const pd = document.createElement('div'); 
+        pd.className = 'prod';
+        
+        const ti = document.createElement('div'); 
+        ti.className = 'title'; 
+        ti.textContent = p.titulo || p.nombre || p.nombreCorto || 'Producto sin nombre';
+        
+        // Añadir precio si está disponible
+        if (p.precio) {
+          const precio = document.createElement('span');
+          precio.style.cssText = 'font-size: 0.9rem; color: #5b7a3a; font-weight: bold; margin-left: 10px;';
+          precio.textContent = p.precio + '€';
+          ti.appendChild(precio);
+        }
+        
+        pd.appendChild(ti);
+        
+        const sb = document.createElement('div'); 
+        sb.className = 'subs';
+        
+        // Mostrar hasta 3 imágenes del producto
+        const imagenes = (p.galeria || [{src: p.img}]).slice(0, 3);
+        imagenes.forEach((f, ix) => {
+          const su = document.createElement('div'); 
+          su.className = 'sub';
+          
+          const im = document.createElement('img'); 
+          im.src = f.src || f;
+          im.alt = p.titulo || 'Producto';
+          im.onerror = function() { this.src = 'img/placeholder.jpg'; }; // Imagen de respaldo
+          
+          const nm = document.createElement('div'); 
+          nm.className = 'num'; 
+          nm.textContent = (ix + 1);
+          
+          su.appendChild(im); 
+          su.appendChild(nm);
+          
+          // Hacer clic abre el detalle del producto
+          su.onclick = () => { 
+            mostrarDetalle(p); 
+            // Cambiar a la imagen seleccionada después de un breve delay
+            setTimeout(() => { 
+              if (document.getElementById('img-main')) {
+                document.getElementById('img-main').src = f.src || f;
+                mostrarPrecio(f.price || p.precio || '', f.info || p.detalle || '', f.src || f);
+              }
+            }, 100); 
+            sl.classList.add('hide'); 
+          };
+          
+          sb.appendChild(su);
+        });
+        
+        pd.appendChild(sb);
+        sl.appendChild(pd);
+      });
+      
+      sl.classList.remove('hide');
+    }
+
+    // Enter, busca; Escape limpia
+    if (searchInput) {
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault(); // Prevenir comportamiento por defecto
+          const query = searchInput.value.trim();
+          if (query.length > 0) {
+            console.log('Búsqueda manual con Enter:', query);
+            // Efecto visual de feedback
+            searchInput.style.borderColor = '#4CAF50';
+            searchInput.style.boxShadow = '0 0 8px rgba(76, 175, 80, 0.3)';
+            setTimeout(() => {
+              searchInput.style.borderColor = '';
+              searchInput.style.boxShadow = '';
+            }, 300);
+            realizarBusqueda(query);
+          }
+        }
+        else if (e.key === 'Escape') {
+          searchInput.value = '';
+          const sl = document.getElementById('search-list');
+          if (sl) sl.classList.add('hide');
+          console.log('Búsqueda limpiada con Escape');
+        }
+      });
+      // Búsqueda en vivo (desde el primer carácter, 50ms debounce para ser ultra responsivo)
+      let _deb = null;
+      let isSearching = false;
+      searchInput.addEventListener('input', (e) => {
+        clearTimeout(_deb);
+        const v = e.target.value.trim();
+        console.log('Input changed:', v, 'length:', v.length);
+
+        // Mostrar indicador de búsqueda
+        if (v.length >= 1 && !isSearching) {
+          isSearching = true;
+          searchInput.style.backgroundImage = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'16\' height=\'16\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%235b7a3a\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Ccircle cx=\'12\' cy=\'12\' r=\'10\'/%3E%3Cpath d=\'m16 12-4 4-4-4\'/%3E%3C/svg%3E")';
+          searchInput.style.backgroundRepeat = 'no-repeat';
+          searchInput.style.backgroundPosition = 'right 10px center';
+          searchInput.style.paddingRight = '35px';
+        }
+
+        _deb = setTimeout(() => {
+          if (v.length >= 1) {
+            console.log('Ejecutando búsqueda automática:', v);
+            realizarBusqueda(v);
+          } else {
+            console.log('Ocultando resultados - búsqueda vacía');
+            isSearching = false;
+            searchInput.style.backgroundImage = '';
+            searchInput.style.paddingRight = '';
+            const sl = document.getElementById('search-list');
+            if (sl) {
+              sl.classList.add('hide');
+              sl.innerHTML = '';
+            }
+          }
+        }, 50); // Muy rápido para búsqueda en vivo
+      });
+    }
+
+    // Cerrar búsqueda al hacer clic fuera
+    document.addEventListener('click', (e) => {
+      const searchInput = document.querySelector('.search-bar input');
+      const searchList = document.getElementById('search-list');
+      
+      if (searchInput && searchList && 
+          !searchInput.contains(e.target) && 
+          !searchList.contains(e.target) && 
+          !e.target.closest('.search-bar')) {
+        searchInput.value = '';
+        searchList.classList.add('hide');
+        searchList.innerHTML = '';
+      }
+    });
+
+    // Los botones NAV ya están configurados dentro de DOMContentLoaded
+    // No se repiten aquí
+
+    /* Handlers para los enlaces de navegación del footer */
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = link.getAttribute('href');
+        
+        if (target === '#welcome-section') {
+          limpiarSecciones();
+          originalDiv.classList.remove('hide');
+          starBg.classList.remove('hide');
+          textoDiv.textContent = '';
+          document.getElementById('welcome-section').scrollIntoView({ behavior: 'smooth' });
+        } else if (target === '#seccion-nosotros') {
+          limpiarSecciones();
+          nosotrosDiv.classList.remove('hide');
+          textoDiv.textContent = languageText[currentLang].navNosotros || languageText.es.navNosotros;
+          document.getElementById('seccion-nosotros').scrollIntoView({ behavior: 'smooth' });
+        } else if (target === '#seccion-sostenibilidad') {
+          limpiarSecciones();
+          sostenibilidadDiv.classList.remove('hide');
+          textoDiv.textContent = languageText[currentLang].navSostenibilidad || languageText.es.navSostenibilidad;
+          document.getElementById('seccion-sostenibilidad').scrollIntoView({ behavior: 'smooth' });
+        } else if (target === '#seccion-redes') {
+          limpiarSecciones();
+          redesDiv.classList.remove('hide');
+          textoDiv.textContent = languageText[currentLang].navRedes || languageText.es.navRedes;
+          document.getElementById('seccion-redes').scrollIntoView({ behavior: 'smooth' });
+        } else if (target === '#seccion-juego') {
+          limpiarSecciones();
+          if (juegoDiv) juegoDiv.classList.remove('hide');
+          textoDiv.textContent = languageText[currentLang].navJuego || languageText.es.navJuego;
+          document.getElementById('seccion-juego').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (target === '#seccion-carrito') {
+          limpiarSecciones();
+          if (carritoDiv) carritoDiv.classList.remove('hide');
+          textoDiv.textContent = currentLang === 'en' ? 'MY CART' : 'MI CARRITO';
+          document.getElementById('seccion-carrito').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    /* Definiciones globales - Idioma y moneda */
+    const languageText = {
+      es: {
+        navHombre: 'HOMBRE',
+        navMujer: 'MUJER',
+        navNinos: 'NIÑOS',
+        navNinas: 'NIÑAS',
+        navNosotros: 'SOBRE NOSOTROS',
+        navSostenibilidad: 'SOSTENIBILIDAD',
+        navRedes: 'REDES',
+        navJuego: 'JUEGO',
+        searchPlaceholder: 'Buscar productos (aparecen automáticamente)',
+        welcomeTitle: 'BIENVENIDO A NUESTRA TIENDA ONLINE,',
+        welcomeDesc1: 'UN ESPACIO DONDE ESTILO, COMODIDAD Y CALIDAD SE UNEN. DESCUBRE UNA AMPLIA SELECCIÓN DE PRENDAS PARA TODAS LAS OCASIONES, DESDE LOOKS CASUALES HASTA OUTFITS MÁS ELEGANTES.',
+        welcomeDesc2: 'TRABAJAMOS CON MATERIALES DE ALTA CALIDAD Y DISEÑOS ACTUALES PARA QUE ENCUENTRES TU ESTILO IDEAL CON FACILIDAD. EXPLORA NUESTRAS COLECCIONES, DISFRUTA DE UNA EXPERIENCIA DE COMPRA RÁPIDA Y SEGURA, Y RENUEVA TU ARMARIO CON LAS ÚLTIMAS TENDENCIAS.',
+        welcomeDesc3: 'En JJ-E creemos que la moda es una forma de expresión personal. Cada prenda que ofrecemos cuenta una historia de innovación, calidad y compromiso con el planeta.',
+        sostenibilidadTitle: 'COMPROMISO ECO JJ-E',
+        redesTitle: 'SÍGUENOS EN REDES SOCIALES',
+        redesDesc: 'Mantente conectado con nosotros en nuestras redes sociales para ver nuestras últimas colecciones, ofertas exclusivas y contenido estilo de vida. Síguenos en Instagram, TikTok y Twitter para no perderte nada.',
+        gameTitle: '🎮 JUEGO — JUEGO DE PAREJAS',
+        gameDesc: 'Pon a prueba tu memoria encontrando todas las parejas de cartas. Es un juego divertido y desafiante para poner en marcha tu mente mientras disfrutas comprando. ¡Haz clic en dos cartas para comprobar si coinciden!',
+        gameStart: 'Iniciar',
+        gameRestart: 'Reiniciar',
+        difficultyEasy: 'Fácil (4x2 - 8 cartas)',
+        difficultyMedium: 'Medio (4x3 - 12 cartas)',
+        difficultyHard: 'Difícil (4x4 - 16 cartas)',
+        movesLabel: 'Movimientos',
+        timeLabel: 'Tiempo',
+        scoreLabel: 'Puntuación',
+        cartTitle: 'MI CARRITO',
+        cartHeaderProducto: 'Producto',
+        cartHeaderPrecio: 'Precio',
+        cartHeaderCantidad: 'Cantidad',
+        cartHeaderSubtotal: 'Subtotal',
+        cartHeaderAccion: 'Acción',
+        cartEmpty: 'Tu carrito está vacío',
+        labelSubtotal: 'Subtotal:',
+        labelEnvio: 'Envío:',
+        labelImpuestos: 'Impuestos (IVA 21%):',
+        labelTotal: 'Total:',
+        btnPagar: 'PROCEDER AL PAGO',
+        modalTitle: 'MÉTODOS DE PAGO',
+        modalBizum: 'Pagar con Bizum',
+        modalCard: 'Tarjeta de Crédito',
+        modalCancel: 'Cancelar',
+        footerAbout: 'SOBRE NOSOTROS',
+        footerContact: 'CONTACTO',
+        footerNavigation: 'NAVEGACIÓN',
+        footerShipping: 'ENVÍO Y PAGO',
+        footerHome: 'Inicio',
+        footerCommunity: 'Conócenos',
+        footerSustainability: 'Sostenibilidad',
+        footerSocial: 'Redes Sociales',
+        footerGame: 'Juego',
+        footerCart: 'Carrito',
+        shippingText: 'Enviamos a toda España con nuestros socios logísticos de confianza. Métodos de pago seguros: Tarjeta de Crédito, Bizum y Transferencia bancaria.',
+        aboutSectionTitle: 'SOBRE JJ-E',
+        aboutTitle1: 'NUESTRA HISTORIA',
+        aboutText1: 'JJ-E nació en 2020 con la visión de democratizar la moda de calidad. Fundada por un equipo apasionado por el diseño y la sostenibilidad, nuestra tienda online se ha convertido en referente del estilo contemporáneo en España.',
+        aboutText2: 'Creemos que la moda debe ser accesible, ética y expresiva. Cada prenda que ofrecemos cuenta una historia de innovación, calidad y compromiso con el planeta.',
+        aboutTitle2: 'NUESTRA FILOSOFÍA',
+        aboutText3: 'En JJ-E creemos que la moda es una forma de expresión personal. Cada prenda ha sido seleccionada cuidadosamente para garantizar que encuentres exactamente lo que buscas.',
+        aboutText4: 'Nuestro equipo de expertos en moda trabaja constantemente para traerte las últimas tendencias y colecciones exclusivas. Desde prendas básicas hasta diseños innovadores, tenemos todo lo necesario para que te sientas seguro y cómodo con tu estilo.',
+        communityTitle: 'ÚNETE A NUESTRA COMUNIDAD',
+        communityDesc: 'Síguenos en redes sociales para estar al día de las últimas tendencias, ofertas exclusivas y contenido inspirador.',
+        sostCard1Title: 'MATERIALES',
+        sostCard1Text: 'Utilizamos fibras recicladas y algodón 100% orgánico en nuestras colecciones principales para reducir la huella hídrica.',
+        sostCard2Title: 'ÉTICA',
+        sostCard2Text: 'Garantizamos procesos de fabricación transparentes y condiciones laborales dignas en toda nuestra cadena de suministro.',
+        sostCard3Title: 'EMPAQUE',
+        sostCard3Text: 'Empleamos empaques reciclables y biodegradables para minimizar el impacto ambiental en el envío de nuestros productos.',
+        sostCard4Title: 'TRANSPORTE',
+        sostCard4Text: 'Optimizamos rutas de entrega y utilizamos vehículos de bajo consumo para reducir las emisiones de CO2 en cada envío.',
+        sostCard5Title: 'ENERGÍA RENOVABLE',
+        sostCard5Text: 'Nuestras instalaciones operan con energía 100% renovable, contribuyendo a un futuro más sostenible y libre de carbono.',
+        sostCard6Title: 'COMPROMISO COMUNITARIO',
+        sostCard6Text: 'Apoyamos proyectos locales de reforestación y educación ambiental, fomentando un impacto positivo en nuestras comunidades.',
+        sostCard7Title: 'CONSERVACIÓN DEL AGUA',
+        sostCard7Text: 'Reducimos el consumo de agua en un 80% mediante procesos de teñido innovadores y reciclaje de agua en nuestras facilidades.',
+        sostCard8Title: 'ECONOMÍA CIRCULAR',
+        sostCard8Text: 'Recuperamos prendas usadas para reciclar o reutilizar, cerrando el ciclo de vida del producto y minimizando residuos textiles.',
+        whyTitle: '¿POR QUÉ ELEGIR JJ-E?',
+        whyFeature1Title: 'Sostenibilidad',
+        whyFeature1Text: 'Comprometidos con el medio ambiente mediante prácticas éticas y materiales sostenibles.',
+        whyFeature2Title: 'Calidad Premium',
+        whyFeature2Text: 'Cada prenda es seleccionada por expertos para garantizar la máxima calidad y durabilidad.',
+        whyFeature3Title: 'Precios Accesibles',
+        whyFeature3Text: 'Democratizamos la moda de calidad con precios competitivos y transparentes.',
+        whyFeature4Title: 'Envío Rápido',
+        whyFeature4Text: 'Entrega express en 24-48h y devoluciones gratuitas en 30 días.',
+        productDetailsMaterials: 'MATERIALES:',
+        productDetailsUses: 'USOS:',
+        productDetailsAdvantages: 'VENTAJAS:',
+        productDetailsSizes: 'TALLAS DISPONIBLES:',
+        productDetailsPriceRange: 'RANGO DE PRECIOS:',
+        productDetailsBuyNow: 'COMPRAR AHORA',
+        imgHombreAlt: 'Hombre',
+        imgMujerAlt: 'Mujer',
+        socialInstagramTitle: 'Síguenos en Instagram',
+        socialTiktokTitle: 'Síguenos en TikTok',
+        socialTwitterTitle: 'Síguenos en Twitter/X'
+      },
+      en: {
+        navHombre: 'MEN',
+        navMujer: 'WOMEN',
+        navNinos: 'KIDS',
+        navNinas: 'GIRLS',
+        navNosotros: 'ABOUT US',
+        navSostenibilidad: 'SUSTAINABILITY',
+        navRedes: 'SOCIAL',
+        navJuego: 'GAME',
+        searchPlaceholder: 'Search products (appear automatically)',
+        welcomeTitle: 'WELCOME TO OUR ONLINE STORE,',
+        welcomeDesc1: 'A SPACE WHERE STYLE, COMFORT AND QUALITY MEET. DISCOVER A WIDE SELECTION OF CLOTHES FOR EVERY OCCASION, FROM CASUAL LOOKS TO MORE ELEGANT OUTFITS.',
+        welcomeDesc2: 'WE WORK WITH HIGH-QUALITY MATERIALS AND CURRENT DESIGNS SO YOU CAN FIND YOUR IDEAL STYLE EASILY. EXPLORE OUR COLLECTIONS, ENJOY A FAST AND SECURE SHOPPING EXPERIENCE, AND REFRESH YOUR WARDROBE WITH THE LATEST TRENDS.',
+        welcomeDesc3: 'At JJ-E we believe fashion is a form of personal expression. Each garment has been carefully selected to ensure you find exactly what you are looking for. Our fashion experts work constantly to bring you the latest trends and exclusive collections. From basics to innovative designs, we have everything you need to feel confident and comfortable in your style.',
+        sostenibilidadTitle: 'JJ-E ECO COMMITMENT',
+        redesTitle: 'FOLLOW US ON SOCIAL MEDIA',
+        redesDesc: 'Stay connected with us on our social networks to see our latest collections, exclusive offers, and lifestyle content. Follow us on Instagram, TikTok, and Twitter so you never miss anything.',
+        gameTitle: '🎮 MEMORY MATCH GAME',
+        gameDesc: 'Put your memory to the test by finding all matching pairs of cards. It’s a fun and challenging game to keep your mind active while enjoying our store. Click two cards to see if they match.',
+        gameStart: 'Start',
+        gameRestart: 'Restart',
+        difficultyEasy: 'Easy (4x2 - 8 cards)',
+        difficultyMedium: 'Medium (4x3 - 12 cards)',
+        difficultyHard: 'Hard (4x4 - 16 cards)',
+        movesLabel: 'Moves',
+        timeLabel: 'Time',
+        scoreLabel: 'Score',
+        cartTitle: 'MY CART',
+        cartHeaderProducto: 'Product',
+        cartHeaderPrecio: 'Price',
+        cartHeaderCantidad: 'Quantity',
+        cartHeaderSubtotal: 'Subtotal',
+        cartHeaderAccion: 'Action',
+        cartEmpty: 'Your cart is empty',
+        labelSubtotal: 'Subtotal:',
+        labelEnvio: 'Shipping:',
+        labelImpuestos: 'Taxes (VAT 21%):',
+        labelTotal: 'Total:',
+        btnPagar: 'CHECKOUT',
+        modalTitle: 'PAYMENT METHODS',
+        modalBizum: 'Pay with Bizum',
+        modalCard: 'Credit Card',
+        modalCancel: 'Cancel',
+        footerAbout: 'ABOUT US',
+        footerContact: 'CONTACT',
+        footerNavigation: 'NAVIGATION',
+        footerShipping: 'SHIPPING & PAYMENT',
+        footerHome: 'Home',
+        footerCommunity: 'Meet us',
+        footerSustainability: 'Sustainability',
+        footerSocial: 'Social Media',
+        footerGame: 'Game',
+        footerCart: 'Cart',
+        shippingText: 'We ship across Spain with trusted partners. Secure payment methods: Credit Card, Bizum, and Bank Transfer.',
+        aboutSectionTitle: 'ABOUT JJ-E',
+        aboutTitle1: 'OUR STORY',
+        aboutText1: 'JJ-E was founded in 2020 with the vision of democratizing quality fashion. Built by a passionate team of design and sustainability lovers, our online store has become a benchmark for contemporary style in Spain.',
+        aboutText2: 'We believe fashion should be accessible, ethical and expressive. Each garment we offer tells a story of innovation, quality and planet-friendly commitment.',
+        aboutTitle2: 'OUR PHILOSOPHY',
+        aboutText3: 'At JJ-E we believe fashion is a form of personal expression. Each garment has been carefully selected to ensure you find exactly what you are looking for.',
+        aboutText4: 'Our fashion experts work tirelessly to bring you the latest trends and exclusive collections. From basics to innovative pieces, we have everything you need to feel confident and comfortable in your style.',
+        communityTitle: 'JOIN OUR COMMUNITY',
+        communityDesc: 'Follow us on social media to stay up to date with the latest trends, exclusive offers and inspiring content.',
+        sostCard1Title: 'MATERIALS',
+        sostCard1Text: 'We use recycled fibers and 100% organic cotton in our main collections to reduce water footprint.',
+        sostCard2Title: 'ETHICS',
+        sostCard2Text: 'We guarantee transparent manufacturing processes and dignified working conditions across our supply chain.',
+        sostCard3Title: 'PACKAGING',
+        sostCard3Text: 'We use recyclable and biodegradable packaging to minimize environmental impact in shipping our products.',
+        sostCard4Title: 'TRANSPORT',
+        sostCard4Text: 'We optimize delivery routes and use low-consumption vehicles to reduce CO2 emissions with every shipment.',
+        sostCard5Title: 'RENEWABLE ENERGY',
+        sostCard5Text: 'Our facilities operate with 100% renewable energy, contributing to a more sustainable, carbon-free future.',
+        sostCard6Title: 'COMMUNITY COMMITMENT',
+        sostCard6Text: 'We support local reforestation and environmental education projects, fostering positive impact in our communities.',
+        sostCard7Title: 'WATER CONSERVATION',
+        sostCard7Text: 'We reduce water consumption by 80% through innovative dyeing processes and water recycling at our facilities.',
+        sostCard8Title: 'CIRCULAR ECONOMY',
+        sostCard8Text: 'We recover used garments for recycling or reuse, closing the product lifecycle and minimizing textile waste.',
+        whyTitle: 'WHY CHOOSE JJ-E?',
+        whyFeature1Title: 'Sustainability',
+        whyFeature1Text: 'Committed to the environment through ethical practices and sustainable materials.',
+        whyFeature2Title: 'Premium Quality',
+        whyFeature2Text: 'Each garment is selected by experts to guarantee maximum quality and durability.',
+        whyFeature3Title: 'Affordable Prices',
+        whyFeature3Text: 'We democratize quality fashion with competitive and transparent pricing.',
+        whyFeature4Title: 'Fast Delivery',
+        whyFeature4Text: 'Express delivery in 24-48h and free returns within 30 days.',
+        productDetailsMaterials: 'MATERIALS:',
+        productDetailsUses: 'USES:',
+        productDetailsAdvantages: 'ADVANTAGES:',
+        productDetailsSizes: 'AVAILABLE SIZES:',
+        productDetailsPriceRange: 'PRICE RANGE:',
+        productDetailsBuyNow: 'BUY NOW',
+        imgHombreAlt: 'Men',
+        imgMujerAlt: 'Women',
+        socialInstagramTitle: 'Follow us on Instagram',
+        socialTiktokTitle: 'Follow us on TikTok',
+        socialTwitterTitle: 'Follow us on Twitter/X'
+      }
+    };
+
+    const priceRates = {
+      EUR: 1,
+      USD: 1.08,
+      GBP: 0.86,
+      MXN: 20.2
+    };
+
+    const priceSymbols = {
+      EUR: '€',
+      USD: '$',
+      GBP: '£',
+      MXN: 'MXN'
+    };
+
+    function getSelectedCurrency() {
+      return localStorage.getItem('jj_currency') || 'EUR';
+    }
+
+    function getCurrencySymbol(currency) {
+      return priceSymbols[currency] || '€';
+    }
+
+    function convertPriceValue(value, currency) {
+      const numeric = parseFloat(value.toString().replace(/[^0-9.,]/g, '').replace(',', '.')) || 0;
+      return numeric * (priceRates[currency] || 1);
+    }
+
+    function formatDisplayPrice(price) {
+      const currency = getSelectedCurrency();
+      const converted = convertPriceValue(price, currency);
+      return `${converted.toFixed(2)} ${getCurrencySymbol(currency)}`;
+    }
+
+    function updateProductDetailLanguage() {
+      const labels = languageText[currentLang] || languageText.es;
+      const titleEl = document.querySelector('.info-producto h2');
+      const detailEl = document.querySelector('.info-producto p');
+      const priceBox = document.querySelector('.precio-box');
+      const buyBtn = document.querySelector('.btn-comprar');
+      if (titleEl && window._productoActual) {
+        titleEl.textContent = currentLang === 'en' ? (window._productoActual.tituloEn || window._productoActual.titulo) : window._productoActual.titulo;
+      }
+      if (detailEl && window._productoActual) {
+        detailEl.textContent = currentLang === 'en' ? (window._productoActual.detalleEn || window._productoActual.detalle) : window._productoActual.detalle;
+      }
+      if (priceBox && window._productoActual) {
+        priceBox.textContent = `${labels.productDetailsPriceRange} ${window._productoActual.precios}`;
+      }
+      if (buyBtn) buyBtn.textContent = labels.productDetailsBuyNow;
+      document.querySelectorAll('.info-producto h3')[0].textContent = labels.productDetailsMaterials;
+      document.querySelectorAll('.info-producto h3')[1].textContent = labels.productDetailsUses;
+      document.querySelectorAll('.info-producto h3')[2].textContent = labels.productDetailsAdvantages;
+      document.querySelectorAll('.info-producto h3')[3].textContent = labels.productDetailsSizes;
+    }
+
+    function updateLanguage() {
+      const lang = languageSelect.value;
+      currentLang = lang;
+      localStorage.setItem('jj_lang', lang);
+      const texts = languageText[lang] || languageText.es;
+      document.getElementById('btn-hombre').textContent = texts.navHombre;
+      document.getElementById('btn-mujer').textContent = texts.navMujer;
+      document.getElementById('btn-ninos').textContent = texts.navNinos;
+      document.getElementById('btn-ninas').textContent = texts.navNinas;
+      document.getElementById('btn-nosotros').innerHTML = `<i class="fas fa-info-circle"></i> ${texts.navNosotros}`;
+      document.getElementById('btn-sostenibilidad').innerHTML = `<i class="fas fa-leaf"></i> ${texts.navSostenibilidad}`;
+      document.getElementById('btn-redes').textContent = texts.navRedes;
+      document.getElementById('btn-juego').textContent = texts.navJuego;
+      document.querySelector('.search-bar input').placeholder = texts.searchPlaceholder;
+      document.getElementById('welcome-title').textContent = texts.welcomeTitle;
+      document.getElementById('welcome-desc-1').textContent = texts.welcomeDesc1;
+      document.getElementById('welcome-desc-2').textContent = texts.welcomeDesc2;
+      document.getElementById('welcome-desc-3').textContent = texts.welcomeDesc3;
+      document.getElementById('sostenibilidad-title').textContent = texts.sostenibilidadTitle;
+      document.getElementById('sost-card-1-title').textContent = texts.sostCard1Title;
+      document.getElementById('sost-card-1-text').textContent = texts.sostCard1Text;
+      document.getElementById('sost-card-2-title').textContent = texts.sostCard2Title;
+      document.getElementById('sost-card-2-text').textContent = texts.sostCard2Text;
+      document.getElementById('sost-card-3-title').textContent = texts.sostCard3Title;
+      document.getElementById('sost-card-3-text').textContent = texts.sostCard3Text;
+      document.getElementById('sost-card-4-title').textContent = texts.sostCard4Title;
+      document.getElementById('sost-card-4-text').textContent = texts.sostCard4Text;
+      document.getElementById('sost-card-5-title').textContent = texts.sostCard5Title;
+      document.getElementById('sost-card-5-text').textContent = texts.sostCard5Text;
+      document.getElementById('sost-card-6-title').textContent = texts.sostCard6Title;
+      document.getElementById('sost-card-6-text').textContent = texts.sostCard6Text;
+      document.getElementById('sost-card-7-title').textContent = texts.sostCard7Title;
+      document.getElementById('sost-card-7-text').textContent = texts.sostCard7Text;
+      document.getElementById('sost-card-8-title').textContent = texts.sostCard8Title;
+      document.getElementById('sost-card-8-text').textContent = texts.sostCard8Text;
+      document.getElementById('redes-title').textContent = texts.redesTitle;
+      document.getElementById('redes-desc').textContent = texts.redesDesc;
+      document.getElementById('img-hombre').alt = texts.imgHombreAlt;
+      document.getElementById('img-mujer').alt = texts.imgMujerAlt;
+      document.getElementById('social-instagram').title = texts.socialInstagramTitle;
+      document.getElementById('social-tiktok').title = texts.socialTiktokTitle;
+      document.getElementById('social-twitter').title = texts.socialTwitterTitle;
+      document.getElementById('nosotros-title').textContent = texts.aboutSectionTitle;
+      document.getElementById('about-title-1').textContent = texts.aboutTitle1;
+      document.getElementById('about-text-1').textContent = texts.aboutText1;
+      document.getElementById('about-text-2').textContent = texts.aboutText2;
+      document.getElementById('about-title-2').textContent = texts.aboutTitle2;
+      document.getElementById('about-text-3').textContent = texts.aboutText3;
+      document.getElementById('about-text-4').textContent = texts.aboutText4;
+      document.getElementById('shipping-text').textContent = texts.shippingText;
+      document.getElementById('join-title').textContent = texts.communityTitle;
+      document.getElementById('join-desc').textContent = texts.communityDesc;
+      document.getElementById('why-title').textContent = texts.whyTitle;
+      document.getElementById('why-feature-1-title').textContent = texts.whyFeature1Title;
+      document.getElementById('why-feature-1-text').textContent = texts.whyFeature1Text;
+      document.getElementById('why-feature-2-title').textContent = texts.whyFeature2Title;
+      document.getElementById('why-feature-2-text').textContent = texts.whyFeature2Text;
+      document.getElementById('why-feature-3-title').textContent = texts.whyFeature3Title;
+      document.getElementById('why-feature-3-text').textContent = texts.whyFeature3Text;
+      document.getElementById('why-feature-4-title').textContent = texts.whyFeature4Title;
+      document.getElementById('why-feature-4-text').textContent = texts.whyFeature4Text;
+      document.getElementById('mem-title').textContent = texts.gameTitle;
+      document.getElementById('mem-desc').textContent = texts.gameDesc;
+      document.getElementById('mem-start').textContent = texts.gameStart;
+      document.getElementById('mem-restart').textContent = texts.gameRestart;
+      document.getElementById('mem-difficulty').querySelector('option[value="easy"]').textContent = texts.difficultyEasy;
+      document.getElementById('mem-difficulty').querySelector('option[value="medium"]').textContent = texts.difficultyMedium;
+      document.getElementById('mem-difficulty').querySelector('option[value="hard"]').textContent = texts.difficultyHard;
+      document.querySelector('#mem-moves').parentElement.textContent = `${texts.movesLabel}: `;
+      document.querySelector('#mem-moves').parentElement.appendChild(document.getElementById('mem-moves'));
+      document.querySelector('#mem-timer').parentElement.textContent = `${texts.timeLabel}: `;
+      document.querySelector('#mem-timer').parentElement.appendChild(document.getElementById('mem-timer'));
+      document.querySelector('#mem-score').parentElement.textContent = `${texts.scoreLabel}: `;
+      document.querySelector('#mem-score').parentElement.appendChild(document.getElementById('mem-score'));
+      document.getElementById('carrito-title').textContent = texts.cartTitle;
+      document.getElementById('carrito-header-producto').textContent = texts.cartHeaderProducto;
+      document.getElementById('carrito-header-precio').textContent = texts.cartHeaderPrecio;
+      document.getElementById('carrito-header-cantidad').textContent = texts.cartHeaderCantidad;
+      document.getElementById('carrito-header-subtotal').textContent = texts.cartHeaderSubtotal;
+      document.getElementById('carrito-header-accion').textContent = texts.cartHeaderAccion;
+      document.getElementById('carrito-empty-text').textContent = texts.cartEmpty;
+      document.getElementById('label-subtotal').textContent = texts.labelSubtotal;
+      document.getElementById('label-envio').textContent = texts.labelEnvio;
+      document.getElementById('label-impuestos').textContent = texts.labelImpuestos;
+      document.getElementById('label-total').textContent = texts.labelTotal;
+      document.getElementById('btn-pagar').textContent = texts.btnPagar;
+      document.getElementById('modal-title').textContent = texts.modalTitle;
+      document.getElementById('btn-modal-bizum').textContent = texts.modalBizum;
+      document.getElementById('btn-modal-card').textContent = texts.modalCard;
+      document.getElementById('btn-modal-cancel').textContent = texts.modalCancel;
+      const footerAbout = document.querySelector('footer h3:nth-of-type(1)');
+      const footerContact = document.querySelector('footer h3:nth-of-type(2)');
+      const footerNavigation = document.querySelector('footer h3:nth-of-type(3)');
+      const footerShipping = document.querySelector('footer h3:nth-of-type(4)');
+      if (footerAbout) footerAbout.textContent = texts.footerAbout;
+      if (footerContact) footerContact.textContent = texts.footerContact;
+      if (footerNavigation) footerNavigation.textContent = texts.footerNavigation;
+      if (footerShipping) footerShipping.textContent = texts.footerShipping;
+      const footerAboutLink = document.getElementById('footer-about-link');
+      const footerSustainabilityLink = document.getElementById('footer-sustainability-link');
+      const footerSocialLink = document.getElementById('footer-social-link');
+      const footerHomeLink = document.getElementById('footer-home-link');
+      const footerSustainabilityNavLink = document.getElementById('footer-sustainability-nav-link');
+      const footerSocialNavLink = document.getElementById('footer-social-nav-link');
+      const footerGameLink = document.getElementById('footer-game-link');
+      const footerCartLink = document.getElementById('footer-cart-link');
+      if (footerAboutLink) footerAboutLink.innerHTML = `<i class="fas fa-info-circle"></i> ${texts.footerCommunity}`;
+      if (footerSustainabilityLink) footerSustainabilityLink.innerHTML = `<i class="fas fa-leaf"></i> ${texts.footerSustainability}`;
+      if (footerSocialLink) footerSocialLink.innerHTML = `<i class="fas fa-share-alt"></i> ${texts.footerSocial}`;
+      if (footerHomeLink) footerHomeLink.innerHTML = `<i class="fas fa-home"></i> ${texts.footerHome}`;
+      if (footerSustainabilityNavLink) footerSustainabilityNavLink.innerHTML = `<i class="fas fa-leaf"></i> ${texts.footerSustainability}`;
+      if (footerSocialNavLink) footerSocialNavLink.innerHTML = `<i class="fas fa-share-alt"></i> ${texts.footerSocial}`;
+      if (footerGameLink) footerGameLink.innerHTML = `<i class="fas fa-gamepad"></i> ${texts.footerGame}`;
+      if (footerCartLink) footerCartLink.innerHTML = `<i class="fas fa-shopping-cart"></i> ${texts.footerCart}`;
+      updateProductDetailLanguage();
+      localStorage.setItem('jj_lang', lang);
+    }
+
+    function updateCurrency() {
+      const currency = currencySelect.value;
+      currentCurrency = currency;
+      localStorage.setItem('jj_currency', currency);
+      if (carritoDiv && !carritoDiv.classList.contains('hide')) {
+        mostrarCarrito();
+      }
+    }
+
+    function restoreSettings() {
+      const savedLang = localStorage.getItem('jj_lang') || 'es';
+      currentLang = savedLang;
+      if (languageSelect) {
+        languageSelect.value = savedLang;
+        updateLanguage();
+      }
+      const savedCurrency = localStorage.getItem('jj_currency') || 'EUR';
+      currentCurrency = savedCurrency;
+      if (currencySelect) {
+        currencySelect.value = savedCurrency;
+      }
+
+      // Restaurar tema oscuro
+      const savedTheme = localStorage.getItem('jj_theme') || 'light';
+      const themeToggle = document.getElementById('theme-toggle');
+      if (savedTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+        if (themeToggle) {
+          themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+          themeToggle.title = 'Cambiar a modo claro';
+          themeToggle.classList.add('dark-mode');
+        }
+      } else {
+        if (themeToggle) {
+          themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+          themeToggle.title = 'Cambiar a modo oscuro';
+        }
+      }
+    }
+
+    /* ------------------ Juego de parejas (memoria) ------------------ */
+    (function(){
+      const startBtn = document.getElementById('mem-start');
+      const restartBtn = document.getElementById('mem-restart');
+      const difficultySel = document.getElementById('mem-difficulty');
+      const board = document.getElementById('memory-board');
+      const movesEl = document.getElementById('mem-moves');
+      const timerEl = document.getElementById('mem-timer');
+      const scoreEl = document.getElementById('mem-score');
+
+      const symbols = [
+        'img/cardi.jpg',
+        'img/cardi2.jpg',
+        'img/cardi3.jpg',
+        'img/cardi4.jpg',
+        'img/chino1.jpg',
+        'img/chino2.jpg',
+        'img/chino3.jpg',
+        'img/chino4.jpg',
+        'img/deni1.jpg',
+        'img/deni2.jpg',
+        'img/deni3.jpg',
+        'img/deni4.jpg',
+        'img/descarga.jpg',
+        'img/descarga2.jpg',
+        'img/descarga3.jpg',
+        'img/descarga4.jpg',
+        'img/falda1.jpg',
+        'img/falda2.jpg',
+        'img/falda3.jpg',
+        'img/falda4.jpg',
+        'img/mujer.jpg',
+        'img/mujer2.jpg',
+        'img/mujer3.jpg',
+        'img/mujer4.jpg',
+        'img/polo1.jpg',
+        'img/polo2.jpg',
+        'img/polo3.jpg',
+        'img/polo4.jpg',
+        'img/sati1.jpg',
+        'img/sati2.jpg',
+        'img/sati3.jpg',
+        'img/sati4.jpg',
+        'img/sudadera2.jpg'
+      ];
+      let deck = [];
+      let flipped = [];
+      let matches = 0;
+      let moves = 0;
+      let timer = null;
+      let seconds = 0;
+      let score = 0;
+      let difficulty = 'easy';
+
+      function shuffle(a){
+        for(let i=a.length-1;i>0;i--){
+          const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];
+        }
+        return a;
+      }
+
+      function buildDeck(){
+        let numPairs;
+        if (difficulty === 'easy') numPairs = 4;
+        else if (difficulty === 'medium') numPairs = 6;
+        else numPairs = 8;
+        
+        // Seleccionar imágenes aleatorias diferentes para cada partida
+        let availableSymbols = [...symbols];
+        let selectedSymbols = [];
+        for(let i = 0; i < numPairs; i++){
+          let randomIndex = Math.floor(Math.random() * availableSymbols.length);
+          selectedSymbols.push(availableSymbols.splice(randomIndex, 1)[0]);
+        }
+        
+        deck = shuffle(selectedSymbols.concat(selectedSymbols));
+      }
+
+      function renderBoard(){
+        board.innerHTML = '';
+        board.className = 'memory-board ' + difficulty;
+        board.style.gridTemplateColumns = 'repeat(4, 1fr)';
+        deck.forEach((val, idx)=>{
+          const card = document.createElement('div');
+          card.className = 'memory-card';
+          card.dataset.value = val;
+          card.dataset.index = idx;
+          const cardFront = document.createElement('div');
+          cardFront.className = 'card-front';
+          cardFront.textContent = '?';
+          const cardBack = document.createElement('div');
+          cardBack.className = 'card-back';
+          const img = document.createElement('img');
+          img.src = val;
+          img.alt = 'Prenda';
+          img.onerror = function() { console.log('Error cargando imagen: ' + val); };
+          cardBack.appendChild(img);
+          card.appendChild(cardFront);
+          card.appendChild(cardBack);
+          card.addEventListener('click', () => onCardClick(card));
+          board.appendChild(card);
+        });
+      }
+
+      function startTimer(){
+        clearInterval(timer);
+        seconds = 0; updateTimerDisplay();
+        timer = setInterval(()=>{ seconds++; updateTimerDisplay(); }, 1000);
+      }
+
+      function updateTimerDisplay(){
+        const min = Math.floor(seconds / 60);
+        const sec = seconds % 60;
+        timerEl.textContent = `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+      }
+
+      function stopTimer(){ clearInterval(timer); }
+
+      function calculateScore(){
+        const baseScore = 1000;
+        const movePenalty = moves * 5;
+        const timePenalty = seconds * 2;
+        score = Math.max(0, baseScore - movePenalty - timePenalty);
+        scoreEl.textContent = score;
+      }
+
+      function onCardClick(card){
+        if (card.classList.contains('flipped') || card.classList.contains('matched')) return;
+        if (flipped.length === 2) return;
+
+        card.classList.add('flipped');
+        flipped.push(card);
+
+        if (flipped.length === 2){
+          moves++; movesEl.textContent = moves;
+          const [a,b] = flipped;
+          if (a.dataset.value === b.dataset.value){
+            a.classList.add('matched'); b.classList.add('matched');
+            flipped = [];
+            matches += 1;
+            if (matches === deck.length / 2){
+              stopTimer();
+              calculateScore();
+              setTimeout(()=>{ 
+                alert(`¡Has ganado! 🎉\nMovimientos: ${moves}\nTiempo: ${timerEl.textContent}\nPuntuación: ${score}`);
+                // Animación de celebración
+                board.style.animation = 'celebrate 1s ease-in-out';
+                setTimeout(() => board.style.animation = '', 1000);
+              }, 200);
+            }
+          } else {
+            setTimeout(()=>{ flipped.forEach(c=>{ c.classList.remove('flipped'); }); flipped = []; }, 1000);
+          }
+        }
+      }
+
+      function startGame(){
+        difficulty = difficultySel.value;
+        buildDeck(); renderBoard(); moves = 0; matches = 0; score = 0; movesEl.textContent = '0'; scoreEl.textContent = '0'; startTimer();
+      }
+
+      function restartGame(){ 
+        // Reiniciar con fotos completamente diferentes
+        stopTimer();
+        startGame();
+      }
+
+      if (startBtn) startBtn.addEventListener('click', startGame);
+      if (restartBtn) restartBtn.addEventListener('click', restartGame);
+    })();
+
+    // Actualizar badge del carrito al cargar la página
+    actualizarBadgeCarrito();
+    
+    function showSuccess(message) {
+      // Crear notificación de éxito
+      const successDiv = document.createElement('div');
+      successDiv.className = 'success-notification';
+      successDiv.textContent = message;
+      successDiv.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #5b7a3a 0%, #4a6b2f 100%);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        box-shadow: 0 4px 12px rgba(91, 122, 58, 0.3);
+        z-index: 10001;
+        animation: slideInRight 0.3s ease-out;
+      `;
+      
+      document.body.appendChild(successDiv);
+      setTimeout(() => {
+        document.body.removeChild(successDiv);
+
+      }, 3000);
+    };
+
+    // MODO OSCURO
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    // Función para aplicar el modo oscuro
+    function applyDarkMode(isDark) {
+      if (isDark) {
+        body.classList.add('dark-mode');
+        themeToggle.classList.add('dark-mode');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        themeToggle.title = 'Cambiar a modo claro';
+        localStorage.setItem('jj_theme', 'dark');
+      } else {
+        body.classList.remove('dark-mode');
+        themeToggle.classList.remove('dark-mode');
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.title = 'Cambiar a modo oscuro';
+        localStorage.setItem('jj_theme', 'light');
+      }
+    }
+
+    // Event listener para el botón del modo oscuro
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const isDark = !body.classList.contains('dark-mode');
+        applyDarkMode(isDark);
+      });
+    }
+
+    // Cargar preferencia guardada al iniciar
+    const savedTheme = localStorage.getItem('jj_theme');
+    if (savedTheme === 'dark') {
+      applyDarkMode(true);
+    } else {
+      applyDarkMode(false);
+    }
+
+  </script>
+</body>
+</html>
