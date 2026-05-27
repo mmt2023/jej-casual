@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasarela de Pago - JJ-E Tienda Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Arial', sans-serif; }
+        
+        :root {
+            --color-dark: #1f1f1f;
+            --color-light-beige: #e9e5d4;
+            --color-header-bg: #f5f4ed;
+            --color-button-match: #5b7a3a;
+            --color-button-start: #404060;
+        }
+
+        body { 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--color-dark); 
+            line-height: 1.6; 
+            zoom: 90%;
+            min-height: 100vh;
+        }
+
+        /* CABECERA */
+        .header-content { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 25px 5%; 
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            border-bottom: none;
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-box h1 { 
+            font-size: 28px; 
+            border-bottom: 4px solid #f39c12;
+            cursor: pointer;
+            font-weight: 900;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .logo-box h1:hover { 
+            color: #f39c12;
+            transform: scale(1.05);
+        }
+
+        .volver-link {
+            text-decoration: none; 
+            color: white; 
+            font-weight: 900; 
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .volver-link:hover {
+            color: #f39c12;
+            transform: translateX(-5px);
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        /* INDICADOR DE PROGRESO */
+        .progress-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            gap: 20px;
+        }
+
+        .progress-step {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.activo {
+            background: linear-gradient(135deg, var(--color-button-match) 0%, #4a6030 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(91, 122, 58, 0.2);
+        }
+
+        .progress-step.completado {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .progress-numero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ecf0f1;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .progress-step.activo .progress-numero,
+        .progress-step.completado .progress-numero {
+            background: white;
+            color: var(--color-button-match);
+        }
+
+        .progress-step.completado .progress-numero {
+            color: #2ecc71;
+        }
+
+        .progress-texto h4 {
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+        }
+
+        .progress-texto p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .pago-wrapper {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+            margin-top: 0;
+        }
+
+        /* SECCIÓN DE MÉTODOS DE PAGO */
+        .metodos-pago {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .metodos-pago h2 {
+            font-size: 1.4rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            color: var(--color-dark);
+            border-bottom: 3px solid var(--color-button-match);
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .metodos-pago h2 i {
+            color: var(--color-button-match);
+        }
+
+        .opcion-pago {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            margin-bottom: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .opcion-pago::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: transparent;
+            transition: background 0.3s ease;
+        }
+
+        .opcion-pago:hover {
+            border-color: var(--color-button-match);
+            background: #fafbfc;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(91, 122, 58, 0.1);
+        }
+
+        .opcion-pago.activa {
+            border-color: var(--color-button-match);
+            background: linear-gradient(135deg, #f0f4e6 0%, #ffffff 100%);
+            box-shadow: 0 8px 20px rgba(91, 122, 58, 0.15);
+        }
+
+        .opcion-pago.activa::before {
+            background: var(--color-button-match);
+        }
+
+        .radio-custom {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #bdc3c7;
+            border-radius: 50%;
+            cursor: pointer;
+            margin-right: 20px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            background: white;
+        }
+
+        .radio-custom:hover {
+            border-color: var(--color-button-match);
+            box-shadow: 0 0 0 3px rgba(91, 122, 58, 0.1);
+        }
+
+        .radio-custom:checked {
+            background: var(--color-button-match);
+            border-color: var(--color-button-match);
+            box-shadow: inset 0 0 0 3px white, 0 0 0 3px rgba(91, 122, 58, 0.2);
+        }
+
+        .info-metodo {
+            flex: 1;
+        }
+
+        .nombre-metodo {
+            font-weight: 900;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--color-dark);
+            letter-spacing: 0.5px;
+        }
+
+        .descripcion-metodo {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .icono-metodo {
+            font-size: 2.2rem;
+            margin-left: 20px;
+            color: var(--color-button-match);
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .opcion-pago:hover .icono-metodo {
+            transform: scale(1.1);
+        }
+
+        /* DATOS DE ENVÍO */
+        .datos-envio {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            margin-top: 30px;
+        }
+
+        .datos-envio h2 {
+            font-size: 1.4rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            color: var(--color-dark);
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .datos-envio h2 i {
+            color: #e74c3c;
+        }
+
+        .datos-envio h3 {
+            font-size: 1.1rem;
+            font-weight: 900;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: var(--color-dark);
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .form-grupo {
+            margin-bottom: 18px;
+        }
+
+        .form-grupo label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: var(--color-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-grupo input, .form-grupo select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            background: #fafbfc;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .form-grupo input::placeholder {
+            color: #bdc3c7;
+        }
+
+        .form-grupo input:focus, .form-grupo select:focus {
+            outline: none;
+            border-color: var(--color-button-match);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(91, 122, 58, 0.1);
+        }
+
+        .form-fila {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* RESUMEN DEL PEDIDO */
+        .resumen-pedido {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+
+        .resumen-pedido h2 {
+            font-size: 1.4rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            color: var(--color-dark);
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resumen-pedido h2 i {
+            color: #3498db;
+        }
+
+        .item-pedido {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ecf0f1;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .item-pedido:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .item-pedido-titulo {
+            color: var(--color-dark);
+            font-weight: 700;
+        }
+
+        .item-pedido-cantidad {
+            font-size: 0.85rem;
+            color: #95a5a6;
+            font-weight: 500;
+        }
+
+        .item-pedido-precio {
+            color: var(--color-button-match);
+            font-weight: 900;
+        }
+
+        .resumen-fila {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #34495e;
+        }
+
+        .resumen-fila.total-fila {
+            border-top: 2px solid var(--color-button-match);
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 1.3rem;
+        }
+
+        .resumen-total {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--color-button-match);
+            text-align: right;
+            letter-spacing: 0.5px;
+        }
+
+        /* BOTONES */
+        .btn-pagar {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--color-button-match) 0%, #4a6030 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(91, 122, 58, 0.25);
+            margin-top: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-pagar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        .btn-pagar:hover:not(:disabled)::before {
+            left: 100%;
+        }
+
+        .btn-pagar:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(91, 122, 58, 0.35);
+        }
+
+        .btn-pagar:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn-pagar:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-seguridad {
+            background: linear-gradient(135deg, rgba(91, 122, 58, 0.08) 0%, rgba(91, 122, 58, 0.04) 100%);
+            border-left: 4px solid var(--color-button-match);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #34495e;
+            font-weight: 600;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .info-seguridad i {
+            color: var(--color-button-match);
+            flex-shrink: 0;
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+
+        .certificados-seguridad {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            flex-wrap: wrap;
+        }
+
+        .certificado {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            text-align: center;
+        }
+
+        .certificado i {
+            font-size: 1.8rem;
+            color: var(--color-button-match);
+        }
+
+        /* MENSAJES DE ERROR */
+        .error-mensaje {
+            color: #e74c3c;
+            font-size: 0.8rem;
+            margin-top: 6px;
+            display: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .error-mensaje::before {
+            content: '⚠';
+            font-weight: 900;
+        }
+
+        .error-mensaje.mostrar {
+            display: flex;
+        }
+
+        .form-grupo input.error {
+            border-color: #e74c3c;
+            background-color: rgba(231, 76, 60, 0.05);
+        }
+
+        /* MODAL DE CONFIRMACIÓN */
+        .modal-confirmacion {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-confirmacion.activo {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-contenido {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-contenido::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-button-match), #f39c12);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-contenido h2 {
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            color: var(--color-dark);
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .modal-resumen {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ecf0f1 100%);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--color-button-match);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-resumen p {
+            margin: 0;
+            font-weight: 600;
+            color: #34495e;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-resumen p strong {
+            color: var(--color-dark);
+            font-weight: 900;
+        }
+
+        .modal-seguridad {
+            background: linear-gradient(135deg, rgba(91, 122, 58, 0.08) 0%, rgba(91, 122, 58, 0.04) 100%);
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 0.85rem;
+            color: #34495e;
+            text-align: center;
+            border-bottom: 1px solid rgba(91, 122, 58, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .modal-seguridad i {
+            color: var(--color-button-match);
+            font-size: 1rem;
+        }
+
+        .modal-botones {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .btn-modal {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-confirmar {
+            background: linear-gradient(135deg, var(--color-button-match) 0%, #4a6030 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(91, 122, 58, 0.25);
+        }
+
+        .btn-confirmar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        .btn-confirmar:hover::before {
+            left: 100%;
+        }
+
+        .btn-confirmar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(91, 122, 58, 0.35);
+        }
+
+        .btn-cancelar {
+            background: white;
+            color: #34495e;
+            border: 2px solid #ecf0f1;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancelar:hover {
+            background: #f8f9fa;
+            border-color: #bdc3c7;
+            transform: translateY(-2px);
+        }
+
+        /* INDICADOR DE PROCESAMIENTO */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(91, 122, 58, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .progress-indicator {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .pago-wrapper {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .resumen-pedido {
+                position: static;
+                margin-top: 0;
+            }
+
+            .opcion-pago {
+                flex-wrap: wrap;
+                padding: 15px;
+            }
+
+            .icono-metodo {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .form-fila {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-contenido {
+                padding: 35px 25px;
+            }
+
+            .certificados-seguridad {
+                gap: 10px;
+            }
+
+            .certificado {
+                flex: 0 1 calc(50% - 5px);
+            }
+
+            .datos-envio,
+            .metodos-pago,
+            .resumen-pedido {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body { zoom: 80%; }
+
+            .progress-numero {
+                width: 35px;
+                height: 35px;
+            }
+
+            .form-grupo input,
+            .form-grupo select {
+                padding: 10px 12px;
+                font-size: 0.85rem;
+            }
+
+            .certificados-seguridad {
+                flex-direction: column;
+            }
+
+            .certificado {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header-content">
+        <div class="logo-box"><h1>JJ-E</h1></div>
+        <h2 style="font-size: 1.4rem; font-weight: 900; color: white; letter-spacing: 1px;"><i class="fas fa-lock"></i> PAGO SEGURO</h2>
+        <a href="pagina web 4 hitos.html" class="volver-link"><i class="fas fa-arrow-left"></i> Volver</a>
+    </header>
+
+    <div class="container">
+        <!-- INDICADOR DE PROGRESO -->
+        <div class="progress-indicator">
+            <div class="progress-step completado">
+                <div class="progress-numero"><i class="fas fa-check"></i></div>
+                <div class="progress-texto">
+                    <h4>Productos</h4>
+                    <p>Carrito revisado</p>
+                </div>
+            </div>
+            <div class="progress-step activo">
+                <div class="progress-numero">2</div>
+                <div class="progress-texto">
+                    <h4>Pago</h4>
+                    <p>En proceso</p>
+                </div>
+            </div>
+            <div class="progress-step">
+                <div class="progress-numero">3</div>
+                <div class="progress-texto">
+                    <h4>Confirmación</h4>
+                    <p>Próximo paso</p>
+                </div>
+            </div>
+        </div>
+        <div class="pago-wrapper">
+            <!-- SECCIÓN IZQUIERDA: MÉTODOS Y DATOS -->
+            <div>
+                <!-- MÉTODOS DE PAGO -->
+                <div class="metodos-pago">
+                    <h2><i class="fas fa-credit-card"></i> Selecciona Método de Pago</h2>
+                    
+                    <form id="forma-pago">
+                        <!-- PayPal -->
+                        <label class="opcion-pago activa" data-metodo="paypal">
+                            <input type="radio" name="metodo-pago" value="paypal" class="radio-custom" checked>
+                            <div class="info-metodo">
+                                <div class="nombre-metodo">PayPal</div>
+                                <div class="descripcion-metodo">Seguro y rápido. Usa tu cuenta de PayPal.</div>
+                            </div>
+                            <div class="icono-metodo"><i class="fab fa-paypal"></i></div>
+                        </label>
+
+                        <!-- Tarjeta de Crédito -->
+                        <label class="opcion-pago" data-metodo="tarjeta">
+                            <input type="radio" name="metodo-pago" value="tarjeta" class="radio-custom">
+                            <div class="info-metodo">
+                                <div class="nombre-metodo">Tarjeta de Crédito/Débito</div>
+                                <div class="descripcion-metodo">Visa, Mastercard, American Express.</div>
+                            </div>
+                            <div class="icono-metodo"><i class="fas fa-credit-card"></i></div>
+                        </label>
+
+                        <!-- Apple Pay -->
+                        <label class="opcion-pago" data-metodo="applepay">
+                            <input type="radio" name="metodo-pago" value="applepay" class="radio-custom">
+                            <div class="info-metodo">
+                                <div class="nombre-metodo">Apple Pay</div>
+                                <div class="descripcion-metodo">Pago rápido y seguro con tu dispositivo Apple.</div>
+                            </div>
+                            <div class="icono-metodo"><i class="fab fa-apple"></i></div>
+                        </label>
+
+                        <!-- Google Pay -->
+                        <label class="opcion-pago" data-metodo="googlepay">
+                            <input type="radio" name="metodo-pago" value="googlepay" class="radio-custom">
+                            <div class="info-metodo">
+                                <div class="nombre-metodo">Google Pay</div>
+                                <div class="descripcion-metodo">Pago rápido y seguro con tu cuenta Google.</div>
+                            </div>
+                            <div class="icono-metodo"><i class="fab fa-google"></i></div>
+                        </label>
+
+                    </form>
+
+                    <div class="info-seguridad">
+                        <i class="fas fa-lock"></i>
+                        <strong>Pago 100% Seguro</strong> - Tus datos están protegidos con encriptación SSL 256-bit.
+                    </div>
+
+                    <div class="certificados-seguridad">
+                        <div class="certificado">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>SSL Protegido</span>
+                        </div>
+                        <div class="certificado">
+                            <i class="fas fa-lock"></i>
+                            <span>Datos Encriptados</span>
+                        </div>
+                        <div class="certificado">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Verificado</span>
+                        </div>
+                        <div class="certificado">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Privacidad Garantizada</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DATOS DE ENVÍO -->
+                <div class="datos-envio">
+                    <h2><i class="fas fa-truck"></i> Datos de Envío</h2>
+                    
+                    <div class="form-grupo">
+                        <label>Nombre Completo <span style="color: red;">*</span></label>
+                        <input type="text" placeholder="Juan Pérez García" id="nombre" required>
+                        <div class="error-mensaje" id="error-nombre"></div>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label>DNI/NIE <span style="color: red;">*</span></label>
+                        <input type="text" placeholder="12345678X" id="dni" required>
+                        <div class="error-mensaje" id="error-dni"></div>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label>Email <span style="color: red;">*</span></label>
+                        <input type="email" placeholder="tu@email.com" id="email" required>
+                        <div class="error-mensaje" id="error-email"></div>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label>Teléfono <span style="color: red;">*</span></label>
+                        <input type="tel" placeholder="+34 666 777 888" id="telefono" required>
+                        <div class="error-mensaje" id="error-telefono"></div>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label>Dirección <span style="color: red;">*</span></label>
+                        <input type="text" placeholder="Calle Principal, 123" id="direccion" required>
+                        <div class="error-mensaje" id="error-direccion"></div>
+                    </div>
+
+                    <div class="form-fila">
+                        <div class="form-grupo">
+                            <label>Ciudad <span style="color: red;">*</span></label>
+                            <input type="text" placeholder="Madrid" id="ciudad" value="Madrid" required>
+                            <div class="error-mensaje" id="error-ciudad"></div>
+                        </div>
+                        <div class="form-grupo">
+                            <label>Código Postal <span style="color: red;">*</span></label>
+                            <input type="text" placeholder="28001" id="cp" required>
+                            <div class="error-mensaje" id="error-cp"></div>
+                        </div>
+                    </div>
+
+                    <!-- MÉTODOS DE PAGO DINÁMICOS -->
+                    <div id="formulario-tarjeta" style="display: none; margin-top: 25px; padding-top: 25px; border-top: 2px solid #ddd;">
+                        <h3 style="font-size: 1.1rem; font-weight: 900; margin-bottom: 15px;">
+                            <i class="fas fa-credit-card"></i> Datos de la Tarjeta
+                        </h3>
+                        <div class="form-grupo">
+                            <label>Número de Tarjeta <span style="color: red;">*</span></label>
+                            <input type="text" placeholder="1234 5678 9012 3456" id="numero-tarjeta" maxlength="19">
+                            <div class="error-mensaje" id="error-tarjeta"></div>
+                        </div>
+                        <div class="form-fila">
+                            <div class="form-grupo">
+                                <label>Fecha de Vencimiento <span style="color: red;">*</span></label>
+                                <input type="text" placeholder="MM/YY" id="fecha-vencimiento" maxlength="5">
+                                <div class="error-mensaje" id="error-fecha"></div>
+                            </div>
+                            <div class="form-grupo">
+                                <label>CVV <span style="color: red;">*</span></label>
+                                <input type="text" placeholder="123" id="cvv" maxlength="4">
+                                <div class="error-mensaje" id="error-cvv"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SECCIÓN DERECHA: RESUMEN -->
+            <div class="resumen-pedido">
+                <h2><i class="fas fa-receipt"></i> Resumen del Pedido</h2>
+                
+                <div id="items-resumen"></div>
+
+                <div style="border-top: 2px solid #ddd; padding-top: 20px; margin-top: 20px;">
+                    <div class="resumen-fila">
+                        <span>Subtotal:</span>
+                        <span id="subtotal-resumen">0€</span>
+                    </div>
+                    <div class="resumen-fila">
+                        <span>Envío:</span>
+                        <span id="envio-resumen">5€</span>
+                    </div>
+                    <div class="resumen-fila">
+                        <span>Impuestos (IVA 21%):</span>
+                        <span id="impuestos-resumen">0€</span>
+                    </div>
+                    <div class="resumen-total">
+                        TOTAL: <span id="total-resumen">0€</span>
+                    </div>
+                </div>
+
+                <button class="btn-pagar" id="btn-confirmar-pago" onclick="validarYMostrarConfirmacion()">Confirmar Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div class="modal-confirmacion" id="modal-confirmacion">
+        <div class="modal-contenido">
+            <h2><i class="fas fa-credit-card"></i> Revisar Pago</h2>
+            <div class="modal-resumen">
+                <p><strong>Método:</strong> <span id="modal-metodo" style="color: var(--color-button-match); font-weight: 900;"></span></p>
+                <p><strong>Cliente:</strong> <span id="modal-cliente"></span></p>
+                <p><strong>Total a Pagar:</strong> <span id="modal-total" style="color: var(--color-button-match); font-size: 1.2rem; font-weight: 900;"></span></p>
+            </div>
+            <div class="modal-seguridad">
+                <i class="fas fa-lock"></i>
+                <span>Transacción protegida con encriptación SSL 256-bit</span>
+            </div>
+            <div class="modal-botones">
+                <button class="btn-modal btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+                <button class="btn-modal btn-confirmar" onclick="procesarPago()">Confirmar Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== CONFIGURACIÓN ====================
+        const CONFIG = {
+            LOGO: 'JJ-E',
+            MONEDA: '€',
+            COSTOS: {
+                ENVIO: 5,
+                IVA: 0.21
+            }
+        };
+
+        // ==================== VARIABLES GLOBALES ====================
+        let metodoPagoActual = 'paypal';
+        let datosCarrito = {};
+
+        // ==================== FUNCIONES DE CARGA ====================
+        function cargarResumen() {
+            const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            
+            if (carrito.length === 0) {
+                mostrarCarritoVacio();
+                deshabilitarBotonPago();
+                return;
+            }
+
+            let html = '';
+            let subtotal = 0;
+
+            carrito.forEach((item) => {
+                const precio = parseInt(item.price) || 0;
+                const itemTotal = precio * item.cantidad;
+                subtotal += itemTotal;
+
+                html += `
+                    <div class="item-pedido">
+                        <div>
+                            <div class="item-pedido-titulo">${sanitizar(item.titulo)}</div>
+                            <div class="item-pedido-cantidad">Cantidad: ${item.cantidad}</div>
+                        </div>
+                        <div class="item-pedido-precio">${itemTotal}${CONFIG.MONEDA}</div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('items-resumen').innerHTML = html;
+
+            // Calcular totales
+            const envio = subtotal > 0 ? CONFIG.COSTOS.ENVIO : 0;
+            const impuestos = Math.round(subtotal * CONFIG.COSTOS.IVA);
+            const total = subtotal + envio + impuestos;
+
+            // Actualizar resumen
+            document.getElementById('subtotal-resumen').textContent = `${subtotal}${CONFIG.MONEDA}`;
+            document.getElementById('envio-resumen').textContent = `${envio}${CONFIG.MONEDA}`;
+            document.getElementById('impuestos-resumen').textContent = `${impuestos}${CONFIG.MONEDA}`;
+            document.getElementById('total-resumen').textContent = `${total}${CONFIG.MONEDA}`;
+
+            // Guardar datos
+            datosCarrito = { subtotal, envio, impuestos, total, carrito };
+        }
+
+        function mostrarCarritoVacio() {
+            document.getElementById('items-resumen').innerHTML = `
+                <div style="color: #95a5a6; text-align: center; padding: 40px 20px;">
+                    <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                    <p style="font-weight: 600; font-size: 1.1rem;">Tu carrito está vacío</p>
+                </div>
+            `;
+        }
+
+        function deshabilitarBotonPago() {
+            document.getElementById('btn-confirmar-pago').disabled = true;
+            document.getElementById('btn-confirmar-pago').style.opacity = '0.6';
+        }
+
+        function sanitizar(texto) {
+            const div = document.createElement('div');
+            div.textContent = texto;
+            return div.innerHTML;
+        }
+
+        // ==================== MANEJO DE MÉTODOS DE PAGO ====================
+        function configurarMetodosPago() {
+            document.querySelectorAll('input[name="metodo-pago"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    metodoPagoActual = this.value;
+                    
+                    // Actualizar estilos
+                    document.querySelectorAll('.opcion-pago').forEach(el => 
+                        el.classList.remove('activa')
+                    );
+                    this.closest('.opcion-pago').classList.add('activa');
+
+                    // Mostrar/ocultar formularios dinámicos
+                    document.getElementById('formulario-tarjeta').style.display = 
+                        metodoPagoActual === 'tarjeta' ? 'block' : 'none';
+
+                    // Limpiar errores
+                    limpiarErrores();
+                });
+            });
+        }
+
+        // ==================== VALIDACIONES ====================
+        function validarEmail(email) {
+            const regex = /^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return regex.test(email);
+        }
+
+        function validarDNI(dni) {
+            const regex = /^[0-9]{8}[a-zA-Z]$/;
+            return regex.test(dni.toUpperCase().trim());
+        }
+
+        function validarTelefono(telefono) {
+            const limpio = telefono.replace(/\D/g, '');
+            return limpio.length >= 9 && limpio.length <= 13;
+        }
+
+        function validarCodigoPostal(cp) {
+            const regex = /^[0-9]{5}$/;
+            return regex.test(cp.trim());
+        }
+
+        function validarTarjeta(numero) {
+            const limpio = numero.replace(/\s/g, '');
+            const regex = /^[0-9]{13,19}$/;
+            if (!regex.test(limpio)) return false;
+            // Algoritmo de Luhn
+            return algoritmoLuhn(limpio);
+        }
+
+        function algoritmoLuhn(num) {
+            let sum = 0;
+            let isEven = false;
+            for (let i = num.length - 1; i >= 0; i--) {
+                let digit = parseInt(num[i], 10);
+                if (isEven) {
+                    digit *= 2;
+                    if (digit > 9) digit -= 9;
+                }
+                sum += digit;
+                isEven = !isEven;
+            }
+            return sum % 10 === 0;
+        }
+
+        function validarFechaVencimiento(fecha) {
+            const regex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+            return regex.test(fecha);
+        }
+
+        function validarCVV(cvv) {
+            const regex = /^[0-9]{3,4}$/;
+            return regex.test(cvv);
+        }
+
+        // ==================== GESTIÓN DE ERRORES ====================
+        function mostrarError(inputId, mensaje) {
+            const input = document.getElementById(inputId);
+            const errorElement = document.getElementById('error-' + inputId);
+            
+            if (input) {
+                input.classList.add('error');
+            }
+            if (errorElement) {
+                errorElement.textContent = mensaje;
+                errorElement.classList.add('mostrar');
+            }
+        }
+
+        function limpiarError(inputId) {
+            const input = document.getElementById(inputId);
+            const errorElement = document.getElementById('error-' + inputId);
+            
+            if (input) {
+                input.classList.remove('error');
+            }
+            if (errorElement) {
+                errorElement.classList.remove('mostrar');
+                errorElement.textContent = '';
+            }
+        }
+
+        function limpiarErrores() {
+            document.querySelectorAll('.error-mensaje').forEach(el => 
+                el.classList.remove('mostrar')
+            );
+            document.querySelectorAll('input, select').forEach(el => 
+                el.classList.remove('error')
+            );
+        }
+
+        // ==================== VALIDACIÓN COMPLETA ====================
+        function validarFormulario() {
+            limpiarErrores();
+            let esValido = true;
+
+            // Validar nombre
+            const nombre = document.getElementById('nombre').value.trim();
+            if (!nombre) {
+                mostrarError('nombre', 'El nombre es obligatorio');
+                esValido = false;
+            } else if (nombre.length < 3) {
+                mostrarError('nombre', 'El nombre debe tener al menos 3 caracteres');
+                esValido = false;
+            } else if (!/^[a-zA-Z\s]{3,}$/.test(nombre)) {
+                mostrarError('nombre', 'El nombre solo puede contener letras');
+                esValido = false;
+            } else {
+                limpiarError('nombre');
+            }
+
+            // Validar DNI
+            const dni = document.getElementById('dni').value.trim();
+            if (!dni) {
+                mostrarError('dni', 'El DNI es obligatorio');
+                esValido = false;
+            } else if (!validarDNI(dni)) {
+                mostrarError('dni', 'DNI inválido (ej: 12345678X)');
+                esValido = false;
+            } else {
+                limpiarError('dni');
+            }
+
+            // Validar email
+            const email = document.getElementById('email').value.trim();
+            if (!email) {
+                mostrarError('email', 'El email es obligatorio');
+                esValido = false;
+            } else if (!validarEmail(email)) {
+                mostrarError('email', 'Email inválido');
+                esValido = false;
+            } else {
+                limpiarError('email');
+            }
+
+            // Validar teléfono
+            const telefono = document.getElementById('telefono').value.trim();
+            if (!telefono) {
+                mostrarError('telefono', 'El teléfono es obligatorio');
+                esValido = false;
+            } else if (!validarTelefono(telefono)) {
+                mostrarError('telefono', 'Teléfono inválido (mínimo 9 dígitos)');
+                esValido = false;
+            } else {
+                limpiarError('telefono');
+            }
+
+            // Validar dirección
+            const direccion = document.getElementById('direccion').value.trim();
+            if (!direccion) {
+                mostrarError('direccion', 'La dirección es obligatoria');
+                esValido = false;
+            } else if (direccion.length < 5) {
+                mostrarError('direccion', 'La dirección debe tener al menos 5 caracteres');
+                esValido = false;
+            } else {
+                limpiarError('direccion');
+            }
+
+            // Validar ciudad
+            const ciudad = document.getElementById('ciudad').value.trim();
+            if (!ciudad) {
+                mostrarError('ciudad', 'La ciudad es obligatoria');
+                esValido = false;
+            } else {
+                limpiarError('ciudad');
+            }
+
+            // Validar código postal
+            const cp = document.getElementById('cp').value.trim();
+            if (!cp) {
+                mostrarError('cp', 'El código postal es obligatorio');
+                esValido = false;
+            } else if (!validarCodigoPostal(cp)) {
+                mostrarError('cp', 'Código postal inválido (5 dígitos)');
+                esValido = false;
+            } else {
+                limpiarError('cp');
+            }
+
+            // Validar tarjeta si es el método seleccionado
+            if (metodoPagoActual === 'tarjeta') {
+                const numeroTarjeta = document.getElementById('numero-tarjeta').value.trim();
+                const fechaVencimiento = document.getElementById('fecha-vencimiento').value.trim();
+                const cvv = document.getElementById('cvv').value.trim();
+
+                if (!numeroTarjeta) {
+                    mostrarError('numero-tarjeta', 'Número de tarjeta requerido');
+                    esValido = false;
+                } else if (!validarTarjeta(numeroTarjeta)) {
+                    mostrarError('numero-tarjeta', 'Número de tarjeta inválido');
+                    esValido = false;
+                } else {
+                    limpiarError('numero-tarjeta');
+                }
+
+                if (!fechaVencimiento) {
+                    mostrarError('fecha-vencimiento', 'Fecha requerida');
+                    esValido = false;
+                } else if (!validarFechaVencimiento(fechaVencimiento)) {
+                    mostrarError('fecha-vencimiento', 'Formato inválido (MM/YY)');
+                    esValido = false;
+                } else {
+                    limpiarError('fecha-vencimiento');
+                }
+
+                if (!cvv) {
+                    mostrarError('cvv', 'CVV requerido');
+                    esValido = false;
+                } else if (!validarCVV(cvv)) {
+                    mostrarError('cvv', 'CVV inválido (3-4 dígitos)');
+                    esValido = false;
+                } else {
+                    limpiarError('cvv');
+                }
+            }
+
+            return esValido;
+        }
+
+        // ==================== MODAL DE CONFIRMACIÓN ====================
+        function validarYMostrarConfirmacion() {
+            if (!validarFormulario()) {
+                return;
+            }
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const metodoNombre = document.querySelector('input[name="metodo-pago"]:checked').closest('.opcion-pago').querySelector('.nombre-metodo').textContent;
+            const total = document.getElementById('total-resumen').textContent;
+
+            // Actualizar modal
+            document.getElementById('modal-metodo').textContent = metodoNombre;
+            document.getElementById('modal-cliente').textContent = nombre;
+            document.getElementById('modal-total').textContent = total;
+
+            // Mostrar modal
+            document.getElementById('modal-confirmacion').classList.add('activo');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal-confirmacion').classList.remove('activo');
+        }
+
+        // ==================== PROCESAMIENTO DE PAGO ====================
+        function procesarPago() {
+            const btn = document.querySelector('.btn-confirmar');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span> Procesando...';
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const numeroPedido = generarNumeroPedido();
+
+            // Si es PayPal, redirigir a la página de pago original
+            if (metodoPagoActual === 'paypal') {
+                setTimeout(() => {
+                    // Intenta redirigir a PayPal
+                    window.location.href = 'https://www.paypal.com';
+                }, 800);
+                return;
+            }
+
+            setTimeout(() => {
+                let titulo = '';
+                let mensaje = '';
+                
+                switch(metodoPagoActual) {
+                    case 'tarjeta':
+                        titulo = '✅ Pago Completado con Tarjeta';
+                        mensaje = `Tu pago con tarjeta ha sido procesado correctamente.\n\n📋 Número de pedido: ${numeroPedido}\n💰 Total: ${datosCarrito.total}${CONFIG.MONEDA}\n\n📧 Recibirás un email de confirmación en:\n${email}\n\n⏱️ Tiempo estimado de entrega: 2-3 días hábiles`;
+                        break;
+                    case 'applepay':
+                        titulo = '✅ Pago Completado con Apple Pay';
+                        mensaje = `Tu pago con Apple Pay ha sido procesado correctamente.\n\n📋 Número de pedido: ${numeroPedido}\n💰 Total: ${datosCarrito.total}${CONFIG.MONEDA}\n\n📧 Recibirás un email de confirmación en:\n${email}\n\n⏱️ Tiempo estimado de entrega: 2-3 días hábiles`;
+                        break;
+                    case 'googlepay':
+                        titulo = '✅ Pago Completado con Google Pay';
+                        mensaje = `Tu pago con Google Pay ha sido procesado correctamente.\n\n📋 Número de pedido: ${numeroPedido}\n💰 Total: ${datosCarrito.total}${CONFIG.MONEDA}\n\n📧 Recibirás un email de confirmación en:\n${email}\n\n⏱️ Tiempo estimado de entrega: 2-3 días hábiles`;
+                        break;
+                }
+
+                alert(titulo + '\n\n' + mensaje);
+                
+                // Limpiar carrito y volver
+                localStorage.removeItem('carrito');
+                window.location.href = 'pagina web 4 hitos.html';
+            }, 1500);
+        }
+
+        // ==================== UTILIDADES ====================
+        function generarNumeroPedido() {
+            const fecha = new Date();
+            const timestamp = fecha.getTime().toString().slice(-5);
+            const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            return `PED-${timestamp}-${random}`;
+        }
+
+        // ==================== FORMATEO DE ENTRADAS ====================
+        document.getElementById('numero-tarjeta')?.addEventListener('input', function(e) {
+            let valor = e.target.value.replace(/\s/g, '');
+            let formateado = valor.replace(/(\d{4})/g, '$1 ').trim();
+            e.target.value = formateado;
+        });
+
+        document.getElementById('fecha-vencimiento')?.addEventListener('input', function(e) {
+            let valor = e.target.value.replace(/\D/g, '');
+            if (valor.length >= 2) {
+                valor = valor.substring(0, 2) + '/' + valor.substring(2, 4);
+            }
+            e.target.value = valor;
+        });
+
+        document.getElementById('cvv')?.addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // ==================== INICIALIZACIÓN ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarResumen();
+            configurarMetodosPago();
+
+            // Cerrar modal si se hace clic fuera
+            document.getElementById('modal-confirmacion')?.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    cerrarModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

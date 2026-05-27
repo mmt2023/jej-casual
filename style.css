@@ -1,0 +1,338 @@
+/* Variables de diseño */
+:root {
+    --color-dark: #1f1f1f; /* Negro oscuro para texto y bordes */
+    --color-light-beige: #e9e5d4; /* Color de fondo general */
+    --color-header-bg: #f5f4ed; /* Color de fondo de la barra superior */
+    --color-banner-bg: #404060; /* Azul oscuro del banner */
+    --image-frame-radius: 10px;
+}
+
+/* Ocultar imágenes */
+.image-box.hide {
+  display: none;
+}
+
+/* Caja de texto dinámico */
+.texto-cambiante {
+  max-width: 800px;
+  margin: 1rem auto 2rem;
+  padding: 0 1rem;
+  font-size: 1.1rem;
+  text-align: center;
+  color: #333;
+}
+
+/* Estilos Generales */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif; 
+}
+
+body {
+    background-color: var(--color-light-beige);
+    color: var(--color-dark);
+    line-height: 1.5;
+}
+
+main {
+    padding: 0 5%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- Encabezado (Header) --- */
+.header-container {
+    padding: 10px 0;
+    position: relative;
+    z-index: 10;
+    /* Para el efecto curvo superior (la forma más simple es usar un contenedor */
+    /* que simule un borde superior redondeado grande) */
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--color-header-bg);
+    border: 2px solid var(--color-dark);
+    border-radius: 30px; /* Borde redondeado de la barra principal */
+    padding: 10px 20px;
+    margin: 15px 5%;
+}
+
+.logo-box h1 {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding: 0 5px;
+    border-bottom: 3px solid var(--color-dark);
+}
+
+.nav-menu a {
+    margin: 0 15px;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.search-profile {
+    display: flex;
+    align-items: center;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border: 1px solid var(--color-dark);
+    border-radius: 20px;
+    padding: 5px 10px;
+    margin-right: 10px;
+}
+
+.search-bar input[type="search"] {
+    border: none;
+    outline: none;
+    padding: 0 5px;
+    width: 100px;
+}
+
+.search-bar .fas {
+    color: var(--color-dark);
+    margin: 0 3px;
+}
+
+.profile-icon {
+    font-size: 26px;
+    color: var(--color-dark);
+}
+
+/* --- Banner Superior (Hero) --- */
+.hero-banner {
+    background-color: var(--color-banner-bg);
+    height: 160px;
+    width: 90%;
+    margin: -15px auto 0 auto; /* Superpone en el header */
+    border: 2px solid var(--color-dark);
+    border-top: none;
+    position: relative;
+    overflow: hidden;
+    /* Simulación de textura/imagen de fondo */
+    background-image: url('banner_texture_simulated.png'); /* Reemplaza con tu imagen */
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3); /* Capa oscura para mejor contraste */
+}
+
+.banner-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: bold;
+    z-index: 5;
+}
+
+/* --- Sección de Bienvenida y Contenido --- */
+.welcome-section {
+    padding: 30px 0;
+    text-align: center;
+    position: relative;
+}
+
+.welcome-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.content-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    position: relative;
+}
+
+
+.content-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px; /* Ancho base del rombo */
+    height: 100%;
+    z-index: 1;
+    
+    /* Crear el rombo con clip-path (más moderno) o con bordes rotados (más fiel al diseño antiguo) */
+    /* Usaremos clip-path para un rombo perfecto: */
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    border: 3px solid var(--color-highlight);
+    pointer-events: none;
+    max-height: 450px;
+}
+
+.image-box {
+    border: 3px solid var(--color-dark);
+    padding: 8px; /* Simula el marco grueso alrededor de la foto */
+    background-color: white;
+    position: relative;
+    z-index: 5;
+    max-width: 300px;
+    border-radius: var(--image-frame-radius);
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: calc(var(--image-frame-radius) - 5px); /* Borde interior */
+    object-fit: cover;
+}
+
+/* La imagen de la izquierda tiene bordes más rectangulares */
+.left-image-frame {
+    border-radius:15px;
+    height: 450px;
+}
+.left-image-frame img {
+    border-radius:10px;
+}
+
+/* La imagen de la derecha tiene bordes más redondeados */
+.right-image-frame {
+    border-radius: 15px;
+    height: 450px;
+}
+.right-image-frame img {
+    border-radius: 10px;
+}
+
+.text-box {
+    max-width: 400px;
+    text-align: center;
+    padding-top: 50px;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 500;
+    position: relative;
+}
+
+.text-box p {
+    margin-bottom: 15px;
+    padding: 0 10px;
+}
+
+/* Simulación del cursor de click */
+.cursor-pointer {
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    width: 30px;
+    height: 30px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="%236e45ac" d="M384 320C419.3 320 448 348.7 448 384C448 419.3 419.3 448 384 448C348.7 448 320 419.3 320 384C320 348.7 348.7 320 384 320ZM256 128L128 384L160 384L224 256L224 448L288 448L288 256L352 384L384 384L256 128Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    transform: rotate(20deg);
+}
+
+
+/* --- Pie de Página (Footer) --- */
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    margin-top: 20px;
+}
+
+.social-icons a {
+    font-size: 18px;
+    margin-right: 10px;
+    color: var(--color-dark);
+}
+
+.more-info-button a {
+    border: 1px solid var(--color-dark);
+    padding: 8px 15px;
+    background-color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 900px) {
+    .content-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .image-box {
+        max-width: 80%;
+        margin-bottom: 20px;
+        height: auto;
+    }
+
+    .image-box img {
+        height: auto;
+    }
+    
+    .text-box {
+        padding-top: 0;
+        max-width: 90%;
+        order: -1; /* Mueve el texto arriba de las imágenes en móvil */
+    }
+
+    .content-wrapper::before {
+        height: 100%;
+        width: 90%;
+        top: 0;
+    }
+    
+    .cursor-pointer {
+        right: 20px;
+        bottom: 20px;
+        transform: rotate(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+    }
+    
+    .nav-menu {
+        margin: 10px 0;
+    }
+    
+    .search-profile {
+        margin-top: 5px;
+    }
+    
+    .hero-banner {
+        height: 100px;
+    }
+    
+    footer {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
